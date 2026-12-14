@@ -23,3 +23,17 @@ Inspect local state read-only using authorized means; preserve the copied predec
 
 ## 2026-12-15 — routing correction
 The local plugin audit succeeded (run 49407363016); competency-training v2.3 plus shared Markdown skill and two initial specialized packs were observed. Root 2.3 and 2.2 guidance and CODEX-WORKFLOW were retrieved. D1T2 previously produced outside the actual harness and did not satisfy the approved booklet architecture; reject it as an acceptance result. Current changes establish mandatory task routing in AGENTS/AI-HANDOFF and registry/acceptance documents. Local synchronization of these revised docs, CLI discovery, D1T3 source extraction, actual generation, all QA and a fresh conversation test require independent evidence. No human expert acceptance claimed. Prior blocked local calls are not proof that a particular new operation is impossible; do not bypass blocked actions.
+
+## D1T3 acceptance receipts — 2026-12-15
+| Step | Actual result | Evidence |
+|---|---|---|
+| Revised routing documentation | 12 files committed and hash-matched locally | https://github.com/mjmadani07-dotcom/Local-System-Bridge/actions/runs/49408409380 |
+| Runtime pack discovery | PASS after correcting console UTF-8; competency-training v2.3 with competency_training renderer, plus other packs | https://github.com/mjmadani07-dotcom/Local-System-Bridge/actions/runs/49408588389 |
+| Canonical workspace and input copy | PASS: projects/D1T3, two verified DOCX inputs, no prior draft/output | same run |
+| Actual forms extracted | PASS for extraction; 3 steps, 9 knowledge, 9 skills, 9 performance, 14 shared requirements; formal metadata blanks remain | https://github.com/mjmadani07-dotcom/Local-System-Bridge/actions/runs/49408786614 |
+| Schema reference | Actual inherited examples and declaration signatures read | https://github.com/mjmadani07-dotcom/Local-System-Bridge/actions/runs/49409009418 |
+| Local plan/allocation generation and validation | BLOCKED before submission by execution tool; no resulting local file/state verified | do not bypass |
+| Source disposition | 110 KB records in actual inventory; content relevance, authority and organizational processing/republishing permission not verified. Prior physical count was 111; inventory count is the applicable run result. | run 49408588389 |
+| Unit preparation/review, candidate, global QA, render, expert acceptance | NOT RUN | no pass claimed |
+| Fresh independent conversation | NOT RUN | current conversation is not proof of memory-independent execution |
+The current acceptance test is incomplete. Do not use a generic converter or produce an unverified booklet and claim successful Harness output. Preserve source and output privacy. Original software repository remains untouched. The software source publication/isolation baseline is still incomplete.
