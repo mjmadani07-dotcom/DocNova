@@ -1,0 +1,19 @@
+# Skill registry — local DocNova packs
+
+Registry derived from the actual local plugin inventory on 2026-12-14/15 (Bridge run 49407363016). Root: plugins/docforge/skills/. Recheck on each use; this registry is routing guidance, not a replacement for local SKILL.md, pack.json or runtime pack discovery.
+
+| Skill | Trigger | Required entry | Observed status |
+|---|---|---|---|
+| competency-training | Professional competency training booklet / کتابچه آموزشی صلاحیت حرفه‌ای | competency-training/pack.json and SKILL.md; root QUALITY-GATES-2.3-fa.md first | Pack v2.3, adapter competency, renderer competency_training; runtime acceptance pending |
+| docforge-markdown | Shared Markdown authoring and Word conversion | docforge-markdown/SKILL.md, references/Markdown_Generation_Guideline.md, references/conversion-tool.md, references/document_config.json | Shared skill; real conversion and profile must be verified |
+| engineering-report | Technical/engineering reports | engineering-report/pack.json, SKILL.md, references/policy.md; shared Markdown skill | Inherited initial pack; no DocNova acceptance claimed |
+| standard-operating-procedure | SOP / operational procedure | standard-operating-procedure/pack.json, SKILL.md, references/policy.md; shared Markdown skill | Inherited initial pack; no DocNova acceptance claimed |
+
+Plugin root plugin.json + README.md and evaluations/acceptance.md describe an experimental local package. It is not necessarily an installed/registered ChatGPT plugin. Use the local CLI or an authorized executor, not invented tool names.
+
+## Competency-training reference order
+Root QUALITY-GATES-2.3-fa.md overrides earlier conflicting rules; root QUALITY-GATES-2.2-fa.md and matching references/quality-gates-v2.2.md and v2.3.md; CODEX-WORKFLOW.md; skill and references/production-policy.md; production-v2.1/Booklet-Template-v1.1.md, DACUM-SCID-Learning-Guide-Production-Standard-v2.1.md, Editorial-Style-Guide-v1.1.md, Markdown-Booklet-Technical-Guide-v1.1.md, Implementation-Roadmap-v2.1.md, Pilot-Chapter-Map.md. Follow actual pack manifest and source precedence. Shared Markdown contract is required but cannot override specific booklet architecture. Committee-approved structure is one Step per chapter, one Knowledge per subchapter, theory/technical content, examples, one or two guided exercises, independent exercise; chapter intro/summary and front/back matter according to the current template.
+
+Never fall back to 1.1 production standard because 2.3 files are inaccessible. Record missing file and block production stage.
+
+Evidence: https://github.com/mjmadani07-dotcom/Local-System-Bridge/actions/runs/49407363016.

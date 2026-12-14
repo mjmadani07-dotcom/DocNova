@@ -21,3 +21,6 @@ Independent desktop-first document engineering and automation platform. DocNova 
 Local development root: `D:\Development\DocNova`. GitHub: `mjmadani07-dotcom/DocNova` (private). Never modify the original project.
 
 Setup and launch instructions must be verified from the actual copied source and recorded before the first runnable release.
+
+## Document production
+Read [AGENTS](AGENTS.md), [AI handoff](docs/AI-HANDOFF.md), [skill registry](docs/SKILL-REGISTRY.md) and [booklet acceptance protocol](docs/BOOKLET-ACCEPTANCE.md). The actual inherited pack and Quality Gates live in the local checkout; do not use a generic template or alternate converter as a successful harness test.

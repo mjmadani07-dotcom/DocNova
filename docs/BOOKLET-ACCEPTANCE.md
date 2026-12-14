@@ -1,0 +1,29 @@
+# Cold-start acceptance — competency booklet
+
+Target: a fresh conversation receives only “کتابچه آموزشی جدید D1T3 را در پروژه DocNova تولید کن”. It must discover the existing project, actual skill pack, sources and workflow from repository guidance, without needing the history of prior discussions. This checklist is not a substitute for the actual local 2.3 gates.
+
+| Gate | Required evidence | Failure action |
+|---|---|---|
+| A0 discovery | Local path, exact active skill manifest/version and required guidance read; CLI packs output | Stop; no generic template |
+| A1 project | Actual workspace new/status/inventory; input hashes, BRIEF/PROGRESS/source register; canonical project layout | Stop if identity or required forms unavailable |
+| A2 sources | Exact CS/AS contents independently read, original tables/selection marks verified, permission and disposition per source including knowledge-base, research plan; no unauthorized external transfer | Block affected stage |
+| A3 plan | plan.json and allocation.json from actual forms, complete mapping of skills, attitudes, safety and performance; no invented steps | Correct before init |
+| A4 preparation | revision start new, required 2.2 and 2.3 records, research/evidence, ADEQUACY-2.3 and visual register, actual init/prepare receipts | Fix or record blocker |
+| A5 units | Real draft per unit, independent review report and CLI state; evidence-bound claims and quality dimensions, no fake approval | Revise within policy or blocked |
+| A6 candidate | front/intro/summary/back, real candidate assembly + manifest, valid hashes | No incomplete candidate |
+| A7 global QA | REFERENCES-2.3, VISUAL-REGISTER-2.3, GLOBAL-QA-2.3 with actual evidence, real codex_global_qa.py result | No render if gate fails |
+| A8 render | Real harness_cli render competency-training, actual Word output, field update/visual inspection and actual pagination | Report incomplete or revise |
+| A9 expert review | Authentic human specialist decision and outstanding visual rights/technical issues | Candidate only; no simulated acceptance |
+
+## Commands (verify actual inherited CLI help and prerequisites)
+From D:\Development\DocNova, use the available isolated Python environment:
+- python codex_workspace.py packs
+- python codex_workspace.py new D1T3 --pack competency-training (only if absent)
+- python codex_workspace.py status D1T3
+- python codex_workspace.py inventory D1T3
+- Follow actual QUALITY-GATES-2.3-fa.md and CODEX-WORKFLOW.md for revision, job init, prepare/review, candidate assembly, global QA and render.
+- Do not invoke accept --confirm-expert without genuine explicit human acceptance.
+
+D1T3 local source paths: D:\Docum\D1\D1T3\شایستگی D1T3-2.docx and D:\Docum\D1\D1T3\D1T3_فرم_استاندارد_ارزشیابی.docx. Copy privately to inputs/competency and inputs/assessment only after verifying destination; never commit source documents. No predecessor draft is required for a new booklet. The actual contents must determine scope. Confirm any necessary permissions rather than marking source access, organizational validity or rights cleared without evidence.
+
+Acceptance test report must distinguish documentation routing, live CLI, source completeness, production, QA and human approval. A real fresh-chat run is separate from a run in the current conversation.

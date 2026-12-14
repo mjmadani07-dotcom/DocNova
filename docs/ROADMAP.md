@@ -24,3 +24,6 @@ Updated 2026-12-14. Phase 0 is the only active phase; later milestones are propo
 
 ## Change control
 Keep a single active priority, define measurable acceptance for each work item and record decisions affecting scope. Update this roadmap whenever phase order or gates change. Inherited predecessor roadmap is reference material, not the current plan.
+
+## P0 — inherited harness operational routing (2026-12-15)
+Preserve `docs/HARNESS-ROADMAP-fa.md` as the inherited technical roadmap; verify its local existence and reconcile with DocNova baseline rather than resetting the product roadmap. The software isolation/source baseline remains incomplete. The owner additionally authorized a competency-training cold-start pilot D1T3. Apply SKILL-REGISTRY and BOOKLET-ACCEPTANCE before content generation. Documentation route, runtime pack detection, exact source intake, per-unit QA, candidate, global QA, Word render and independent fresh-chat test are separate gates. No acceptance based on an externally generated Word preview. Generalize industry examples; no South Pars-specific scenarios.

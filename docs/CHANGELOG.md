@@ -7,3 +7,7 @@
 - Source publication, runtime isolation and test acceptance remain pending.
 
 No DocNova software version, installer or release is claimed. Preserve inherited changelog separately when reconciling the local copy; do not mix its release history with DocNova releases.
+
+## Unreleased — 2026-12-15
+- Restored task-specific routing and actual inherited competency-training v2.3 reference precedence in governance documentation.
+- Added skill registry and D1T3 cold-start acceptance protocol; no runtime or publication success claimed.

@@ -14,3 +14,6 @@ A task is done only when scope and acceptance criteria are met, changes are conf
 
 ## Release
 A release additionally requires verified distribution/setup, bilingual representative documents, visual export review, documented privacy and limitations, recovery tests and owner acceptance. A successful commit, workflow or generated file is not by itself a release.
+
+## Booklet task acceptance
+All applicable gates in BOOKLET-ACCEPTANCE must have actual evidence. A candidate needing expert review may be labeled as such only. A failed or blocked stage cannot be declared complete; no generic substitute for pack selection, unit review, global QA or shared renderer. Fresh-chat reproducibility must be demonstrated separately.

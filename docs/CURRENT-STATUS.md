@@ -20,3 +20,6 @@ Prior local inventory request was blocked by the tool layer. Do not bypass block
 
 ## Next verified checkpoint
 Inspect local state read-only using authorized means; preserve the copied predecessor docs, reconcile current documentation, review intended tracked files, establish the source baseline and test runtime isolation. Record exact commit and test evidence here.
+
+## 2026-12-15 — routing correction
+The local plugin audit succeeded (run 49407363016); competency-training v2.3 plus shared Markdown skill and two initial specialized packs were observed. Root 2.3 and 2.2 guidance and CODEX-WORKFLOW were retrieved. D1T2 previously produced outside the actual harness and did not satisfy the approved booklet architecture; reject it as an acceptance result. Current changes establish mandatory task routing in AGENTS/AI-HANDOFF and registry/acceptance documents. Local synchronization of these revised docs, CLI discovery, D1T3 source extraction, actual generation, all QA and a fresh conversation test require independent evidence. No human expert acceptance claimed. Prior blocked local calls are not proof that a particular new operation is impossible; do not bypass blocked actions.

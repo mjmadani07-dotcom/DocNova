@@ -1,18 +1,16 @@
 # DocNova — mandatory agent instructions
 
-## Before editing
-1. Read this file, docs/CURRENT-STATUS.md, docs/AI-HANDOFF.md and docs/ROADMAP.md, in that order.
-2. Confirm the actual checkout, branch, HEAD, working tree and fetch/push destinations. The sole intended remote is https://github.com/mjmadani07-dotcom/DocNova.git.
-3. Read relevant architecture, decisions and tests; inspect actual source before trusting inherited descriptions.
+## Mandatory routing (all sessions, including document production)
+Before any edit, document authoring, review or render, read this file, docs/AI-HANDOFF.md, docs/CURRENT-STATUS.md and docs/SKILL-REGISTRY.md. Resolve the actual local checkout at D:\Development\DocNova and inspect its relevant files. GitHub may contain only governance documents until the source baseline is reconciled. Never assume the contents of a previous conversation, the existence of a folder, or the remote tree prove that a skill is active.
 
-## Boundaries
-- Work only on DocNova. The original checkout at D:\DocForge-Codex\DocForge-Codex and the DocForge repository are reference-only.
-- Preserve dirty work; do not reset hard, force-push, delete originals or overwrite user data. Keep existing predecessor documentation and attribution where applicable.
-- Do not transfer secrets, API keys, credentials, real user documents, local settings, generated outputs, caches, virtual environments or other private runtime data into Git.
-- Do not execute copied application until its settings paths, credential service IDs and other shared runtime locations have been inspected and isolated.
-- Desktop-first and offline direct document conversion are working product constraints; do not introduce required servers, accounts or paid infrastructure without owner decision.
+Classify the request. For a competency booklet (including a bare request such as “کتابچه آموزشی جدید D1T3 را در پروژه DocNova تولید کن”), select `competency-training` and use the local inherited harness. For other document types, route according to SKILL-REGISTRY. Before any content generation, load the actual pack.json, SKILL.md, applicable references and shared Markdown skill. Resolve versions and conflicts by the pack's precedence; for competency-training v2.3, read root QUALITY-GATES-2.3-fa.md in full first, then 2.2, CODEX-WORKFLOW.md, the skill and its references. Do not downgrade to older versions or a generic template. Check actual availability and integrity; if a required source, permission, tool or gate cannot be read/run, stop the affected stage, record a named blocker in PROGRESS.md and report it. Do not silently substitute independent drafting, generic Word conversion or simulated gate receipts for the actual workflow.
 
-## Work cycle
-Develop and test locally; make bounded changes; inspect diff; record exact test commands, results and limitations. Commit and push only to DocNova after checking remote and scope. Verify local/remote commit and tree parity. Initial documentation bootstrap is a special case; reconcile it with the local source without losing files or history. Prefer short-lived feature branches after the baseline and reviewed merges to main.
+Read docs/BOOKLET-ACCEPTANCE.md for the end-to-end acceptance protocol. Source facts must come from the exact competency and assessment forms, not from another booklet or the code alone. Keep user-provided industrial materials private; explicit permission to process locally is not automatically authorization to transmit restricted organizational data to a model, GitHub or another service. Follow source register and authorized scope. Do not claim human review or approval without actual evidence.
 
-At each checkpoint update CURRENT-STATUS and AI-HANDOFF; update ROADMAP when scope or acceptance changes, DECISIONS for significant choices, and CHANGELOG for user-visible changes. Never mark a gate passed without evidence. Distinguish unit, integration, visual, Windows GUI and real provider acceptance. Do not treat previous chat memory as the source of truth.
+## Boundaries and change control
+- Work only on DocNova. Original D:\DocForge-Codex\DocForge-Codex and GitHub DocForge are reference-only.
+- Preserve dirty work, existing outputs, inherited documentation and attribution; no destructive reset, force push or unauthorized transfer.
+- Before modifying source, verify checkout, HEAD, working tree and sole intended remote https://github.com/mjmadani07-dotcom/DocNova.git. No secrets, raw project inputs/outputs, caches or local credentials in software Git.
+- Desktop-first/offline direct conversion; no new paid infrastructure or compulsory server. Do not launch copied GUI before shared mutable settings and credentials are isolated. Headless harness use is subject to a scoped environment and verified prerequisites.
+- Do not change the core simply because a document was requested. Log tool defects; separate development fixes from production.
+- At each checkpoint update CURRENT-STATUS and AI-HANDOFF for software changes; project PROGRESS.md and BRIEF.stage for booklet work. Record exact tool command, exit result, evidence, unresolved gaps and next step. Update ROADMAP, decisions and changelog when applicable. Never mark gates passed without evidence.

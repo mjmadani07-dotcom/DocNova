@@ -22,3 +22,6 @@ After confirming actual layout and dependencies, create an isolated Python envir
 
 ## Evidence format
 Record date, OS/tool versions, commit SHA, exact command, exit code, test counts, failing/skipped cases and evidence location. Separate structural validation from visual Word review, actual Windows GUI and live AI acceptance.
+
+## Cold-start booklet test
+Use [BOOKLET-ACCEPTANCE.md](BOOKLET-ACCEPTANCE.md). Test the actual registry and gates in the local harness, not a generic externally generated document. Negative tests use synthetic fixtures only: missing required knowledge, unsupported claim, missing independent exercise, more than two guided exercises, missing evidence, unresolved QA and stale hash must not be accepted. Use the existing tests and documented entry points; record actual results. Real D1T3 remains a separate production acceptance and requires a genuine new conversation for the no-memory claim.

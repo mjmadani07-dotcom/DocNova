@@ -16,3 +16,9 @@ Priority reflects baseline risk, not delivery dates.
 | DN-019 | P2 | Review independent product differentiators | Proposed scope with evidence and tradeoffs |
 
 No feature expansion until P0 items are resolved or explicitly waived. Track real blockers in CURRENT-STATUS.
+
+## P0 inherited workflow recovery
+- DN-020: Mandatory task-specific routing, skill version precedence and cold-start acceptance protocol (governance docs).
+- DN-021: Sync and verify revised guidance locally; preserve existing inherited docs.
+- DN-022: Run D1T3 real preflight and exact CS/AS intake, source permission/disposition, then unit-by-unit production and gates A0–A9.
+- DN-023: Independently verify a new conversation can execute the same route without prior chat memory; do not simulate this test.
