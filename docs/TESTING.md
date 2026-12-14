@@ -1,0 +1,24 @@
+# Testing and evidence
+
+No DocNova test run is confirmed at bootstrap. Existing predecessor tests are candidates only.
+
+## Baseline checks
+- Verify copied-file evidence, Git root, sole intended remote, reviewed tracked files and local/remote commit equality.
+- Inspect dependencies and launch scripts; use isolated environment and disposable settings.
+- Ensure no write occurs to original project or its settings/credential namespace.
+
+## Test matrix
+| Level | Required scenarios |
+|---|---|
+| Unit | Parsers, path resolution, configuration, validation, API adapters with mocked responses |
+| Integration | Markdown-to-DOCX, extraction from representative synthetic Word/PDF/XLSX, assets, equations, tables |
+| Desktop Windows | Launch, RTL/LTR editing, template changes, save/export, cancellation, failure recovery |
+| Isolation | Run predecessor and DocNova against separate test profiles; compare source and original mutable data before/after |
+| Security/privacy | No credential exposure, safe paths, explicit AI consent, network failure and malformed responses |
+| Portability | Clean setup on another machine or isolated directory, documented dependencies and repeatable outputs |
+
+## Candidate commands
+After confirming actual layout and dependencies, create an isolated Python environment and run the repository's existing test entry point (the predecessor documents `python -m unittest discover -s tests -v`). Do not run inherited scripts blindly. Check Pandoc and optional Word/OCR prerequisites. Do not claim these commands have been executed.
+
+## Evidence format
+Record date, OS/tool versions, commit SHA, exact command, exit code, test counts, failing/skipped cases and evidence location. Separate structural validation from visual Word review, actual Windows GUI and live AI acceptance.

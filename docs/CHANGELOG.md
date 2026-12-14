@@ -1,0 +1,9 @@
+# Changelog
+
+## Unreleased — 2026-12-14
+- Independent project identity DocNova and private GitHub repository established.
+- Prior checkpoint reported verified local snapshot and separate Git initialization.
+- Initial governance documentation defines Phase 0, agent protocol, continuation, testing, architecture assumptions, decisions and backlog.
+- Source publication, runtime isolation and test acceptance remain pending.
+
+No DocNova software version, installer or release is claimed. Preserve inherited changelog separately when reconciling the local copy; do not mix its release history with DocNova releases.
