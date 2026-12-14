@@ -37,3 +37,6 @@ The local plugin audit succeeded (run 49407363016); competency-training v2.3 plu
 | Unit preparation/review, candidate, global QA, render, expert acceptance | NOT RUN | no pass claimed |
 | Fresh independent conversation | NOT RUN | current conversation is not proof of memory-independent execution |
 The current acceptance test is incomplete. Do not use a generic converter or produce an unverified booklet and claim successful Harness output. Preserve source and output privacy. Original software repository remains untouched. The software source publication/isolation baseline is still incomplete.
+
+## Content separation (2026-12-15)
+Owner clarified D1T3 was an acceptance example only. D1T2 is the selected project. Private content repo DocNova-Content (ID 1497014947) scaffold committed at ff9a355beabbcfd0a49fc8ece460e682923a2857; destinations booklets/D1T2/inputs and knowledge-base/inbox. No source documents were uploaded by scaffolding. Binary content read, ingestion adapter and actual content production remain unverified. This software documentation commit is remote-only until local synchronization is separately verified.

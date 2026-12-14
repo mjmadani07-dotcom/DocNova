@@ -24,3 +24,6 @@ Setup and launch instructions must be verified from the actual copied source and
 
 ## Document production
 Read [AGENTS](AGENTS.md), [AI handoff](docs/AI-HANDOFF.md), [skill registry](docs/SKILL-REGISTRY.md) and [booklet acceptance protocol](docs/BOOKLET-ACCEPTANCE.md). The actual inherited pack and Quality Gates live in the local checkout; do not use a generic template or alternate converter as a successful harness test.
+
+## Private content archive
+[DocNova-Content](https://github.com/mjmadani07-dotcom/DocNova-Content) contains per-booklet inputs and shared knowledge-base intake. Software and content stay separate. Follow the content archive contract and actual DocNova Harness. No automatic synchronization or binary reading is implied.
