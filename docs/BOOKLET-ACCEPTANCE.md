@@ -30,3 +30,7 @@ Acceptance test report must distinguish documentation routing, live CLI, source 
 
 ## Mandatory visual quality overlay (VQ-1)
 Apply [VISUAL-QUALITY-GATE.md](VISUAL-QUALITY-GATE.md). A2/A4 require VQ0 source visual inventory and explicit dispositions; A6/A7 require VQ1 semantic, technical, placement, rights, reference and register reconciliation; A8 requires VQ2 full actual rendered-page inspection and updated page fields; A9 cannot pass with any unresolved mandatory visual defect. Record separate PASS/FAIL/BLOCKED and exact artifact evidence. No visual count quota or silent omissions; review preview only when incomplete.
+
+
+## Mandatory Master Template (2026-12-15)
+Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.

@@ -23,3 +23,7 @@ A supported standalone workspace can be reconstructed from the owner's Library a
 
 ## Mandatory visual QA (owner directive 2026-12-15)
 Read [docs/VISUAL-QUALITY-GATE.md](docs/VISUAL-QUALITY-GATE.md) for every competency booklet or revision. Apply VQ0 at source intake, VQ1 before candidate/global QA, VQ2 after native render before delivery. Reconcile all source visuals and dispositions; no silent omission or final acceptance without full rendered-page evidence. This governance overlay supplements actual 2.3 gates and does not certify automated enforcement.
+
+
+## Mandatory Master Template — owner directive 2026-12-15
+Read [Master Template](docs/MASTER-TEMPLATE.md) and [versioned machine-readable contract](docs/MASTER-TEMPLATE-v1.0.0.json) before any competency booklet creation or revision. Apply DN-COMPETENCY-MASTER v1.0.0 and MT0–MT3; record quality/MASTER-TEMPLATE-CONFORMANCE.json. No per-booklet layout invention, especially no identity table. Preserve current pack and quality-gate precedence; record conflicts and stop affected gate. This is a documented governance overlay, not proof of executable enforcement or binary template registration.

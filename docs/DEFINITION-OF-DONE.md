@@ -20,3 +20,7 @@ All applicable gates in BOOKLET-ACCEPTANCE must have actual evidence. A candidat
 
 ## Visual acceptance for every booklet
 All VQ0/VQ1/VQ2 requirements in [VISUAL-QUALITY-GATE.md](VISUAL-QUALITY-GATE.md) must have actual evidence, reconciled original/selected/embedded/omitted figures, updated indices and full page inspection bound to the delivered Word hash. Missing evidence blocks final acceptance; a review preview is not completion.
+
+
+## Mandatory Master Template (2026-12-15)
+Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.

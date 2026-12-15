@@ -28,3 +28,7 @@ Use [BOOKLET-ACCEPTANCE.md](BOOKLET-ACCEPTANCE.md). Test the actual registry and
 
 ## Visual QA tests (required, not yet executed)
 Follow [VISUAL-QUALITY-GATE.md](VISUAL-QUALITY-GATE.md). Use synthetic negative controls: omitted source image with no disposition, missing asset, duplicate figure ID, missing source, erroneous decision branch, illegible reduced figure, aspect distortion, wrong anchor, split caption, stale list-of-figures page, missing rendered-page inspection or stale hash. Each must block final acceptance; record actual test/evidence separately from governance changes. Full human-scale inspection of actual candidate pages remains required even if automated checks pass.
+
+
+## Mandatory Master Template (2026-12-15)
+Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.

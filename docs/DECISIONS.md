@@ -13,3 +13,9 @@ Add entries rather than silently rewriting historical rationale. Mark proposed, 
 
 | DN-007 | 2026-12-15 | Restore inherited specialized pack routing; use actual current 2.3 workflow, not generic authoring | Owner approved after D1T2 structural failure |
 | DN-008 | 2026-12-15 | D1T3 is the cold-start acceptance case; canonical local workspace for new harness projects | Owner approved; actual runtime, source and QA evidence still required |
+
+
+## Mandatory Master Template (2026-12-15)
+Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.
+
+| DN-009 | 2026-12-15 | Mandatory single versioned Master Template for competency booklets; prohibit identity table and per-booklet design | Owner directive; reference observed D1T3; runtime enforcement pending |

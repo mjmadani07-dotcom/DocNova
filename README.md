@@ -27,3 +27,7 @@ Read [AGENTS](AGENTS.md), [AI handoff](docs/AI-HANDOFF.md), [skill registry](doc
 
 ## Private content archive
 [DocNova-Content](https://github.com/mjmadani07-dotcom/DocNova-Content) contains per-booklet inputs and shared knowledge-base intake. Software and content stay separate. Follow the content archive contract and actual DocNova Harness. No automatic synchronization or binary reading is implied.
+
+
+## Mandatory Master Template — owner directive 2026-12-15
+Read [Master Template](docs/MASTER-TEMPLATE.md) and [versioned machine-readable contract](docs/MASTER-TEMPLATE-v1.0.0.json) before any competency booklet creation or revision. Apply DN-COMPETENCY-MASTER v1.0.0 and MT0–MT3; record quality/MASTER-TEMPLATE-CONFORMANCE.json. No per-booklet layout invention, especially no identity table. Preserve current pack and quality-gate precedence; record conflicts and stop affected gate. This is a documented governance overlay, not proof of executable enforcement or binary template registration.

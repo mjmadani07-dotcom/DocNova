@@ -13,3 +13,7 @@ No DocNova software version, installer or release is claimed. Preserve inherited
 - Added skill registry and D1T3 cold-start acceptance protocol; no runtime or publication success claimed.
 
 - Added mandatory VQ-1 visual quality governance overlay covering visual intake, semantic reconciliation, print/layout checks and full rendered-page verification for all competency booklets; no executable or Windows sync claim.
+
+
+## Mandatory Master Template (2026-12-15)
+Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.

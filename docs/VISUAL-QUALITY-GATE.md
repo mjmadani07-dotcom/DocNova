@@ -16,3 +16,7 @@ Render actual Word candidate with the native renderer and update TOC, list of fi
  
 ## Gate decision and evidence
 Record VQ0/VQ1/VQ2 PASS/FAIL/BLOCKED with actual evidence, not self-certified assertions. Required evidence: source inventory and dispositions, visual register, placement/callout/caption and source reconciliation, rendered page inspection log, outstanding defects/rights, render command/result, page count, SHA-256, reviewer identity/type and version. Missing required visual, unsupported reuse, factual error, unreadable or distorted visual, wrong anchor, broken references, split caption, or missing render evidence blocks final acceptance. A review preview may be explicitly labeled incomplete with named blockers; no human or native approval may be fabricated. Preserve older versions. Deliver actual versioned DOCX to authorized content repo and verify remote readback per its contract. 
+
+
+## Mandatory Master Template (2026-12-15)
+Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.

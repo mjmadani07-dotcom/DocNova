@@ -46,3 +46,7 @@ A supported standalone workspace can be reconstructed from the owner's Library a
 
 ## Visual QA governance overlay (2026-12-15)
 Owner requested mandatory visual QA after D3T3 v1 omitted all 18 source media. Added VQ0/VQ1/VQ2 policy, acceptance and DoD, agent/handoff, registry and testing references. Native executable gate integration, local Windows synchronization and negative tests are not verified by this documentation change. D3T3 revision tracked in content PROGRESS.
+
+
+## Mandatory Master Template (2026-12-15)
+Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.

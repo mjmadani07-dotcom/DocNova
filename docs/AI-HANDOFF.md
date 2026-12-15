@@ -30,3 +30,7 @@ A supported standalone workspace can be reconstructed from the owner's Library a
 
 ## Mandatory visual quality gate (2026-12-15)
 Read [VISUAL-QUALITY-GATE.md](VISUAL-QUALITY-GATE.md) before production. VQ0/VQ1/VQ2 are required at A2/A4, A6/A7 and A8/A9 respectively; preserve all source visual dispositions and actual render evidence. D3T3 is the current selected visual revision, with its source audit at https://github.com/mjmadani07-dotcom/DocNova-Content/blob/main/booklets/D3T3/quality/VISUAL-INTAKE-AUDIT-v1.md. Locate recovery archives by Library metadata listing, verify hashes against receipt, and recover a fresh isolated native workspace. Governance-only update does not establish Windows parity or executable gate enforcement.
+
+
+## Mandatory Master Template (2026-12-15)
+Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.
