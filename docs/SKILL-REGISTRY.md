@@ -24,3 +24,7 @@ Read [VISUAL-QUALITY-GATE.md](VISUAL-QUALITY-GATE.md) with the current 2.3 refer
 
 ## Mandatory Master Template (2026-12-15)
 Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.
+
+
+## Mandatory Master Template (2026-12-15)
+Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is mandatory for every competency booklet: MT0 before authoring, MT1 before render, MT2 actual rendered style/indices/visual QA, MT3 verified delivery. Text-only identity page, no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Missing evidence blocks final acceptance. These documented gates supplement native gates; automated enforcement, binary master and Windows sync are pending.
