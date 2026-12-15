@@ -27,3 +27,6 @@ From D:\Development\DocNova, use the available isolated Python environment:
 D1T3 local source paths: D:\Docum\D1\D1T3\شایستگی D1T3-2.docx and D:\Docum\D1\D1T3\D1T3_فرم_استاندارد_ارزشیابی.docx. Copy privately to inputs/competency and inputs/assessment only after verifying destination; never commit source documents. No predecessor draft is required for a new booklet. The actual contents must determine scope. Confirm any necessary permissions rather than marking source access, organizational validity or rights cleared without evidence.
 
 Acceptance test report must distinguish documentation routing, live CLI, source completeness, production, QA and human approval. A real fresh-chat run is separate from a run in the current conversation.
+
+## Mandatory visual quality overlay (VQ-1)
+Apply [VISUAL-QUALITY-GATE.md](VISUAL-QUALITY-GATE.md). A2/A4 require VQ0 source visual inventory and explicit dispositions; A6/A7 require VQ1 semantic, technical, placement, rights, reference and register reconciliation; A8 requires VQ2 full actual rendered-page inspection and updated page fields; A9 cannot pass with any unresolved mandatory visual defect. Record separate PASS/FAIL/BLOCKED and exact artifact evidence. No visual count quota or silent omissions; review preview only when incomplete.

@@ -17,3 +17,6 @@ A release additionally requires verified distribution/setup, bilingual represent
 
 ## Booklet task acceptance
 All applicable gates in BOOKLET-ACCEPTANCE must have actual evidence. A candidate needing expert review may be labeled as such only. A failed or blocked stage cannot be declared complete; no generic substitute for pack selection, unit review, global QA or shared renderer. Fresh-chat reproducibility must be demonstrated separately.
+
+## Visual acceptance for every booklet
+All VQ0/VQ1/VQ2 requirements in [VISUAL-QUALITY-GATE.md](VISUAL-QUALITY-GATE.md) must have actual evidence, reconciled original/selected/embedded/omitted figures, updated indices and full page inspection bound to the delivered Word hash. Missing evidence blocks final acceptance; a review preview is not completion.

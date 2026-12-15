@@ -11,3 +11,5 @@ No DocNova software version, installer or release is claimed. Preserve inherited
 ## Unreleased — 2026-12-15
 - Restored task-specific routing and actual inherited competency-training v2.3 reference precedence in governance documentation.
 - Added skill registry and D1T3 cold-start acceptance protocol; no runtime or publication success claimed.
+
+- Added mandatory VQ-1 visual quality governance overlay covering visual intake, semantic reconciliation, print/layout checks and full rendered-page verification for all competency booklets; no executable or Windows sync claim.

@@ -25,3 +25,6 @@ Record date, OS/tool versions, commit SHA, exact command, exit code, test counts
 
 ## Cold-start booklet test
 Use [BOOKLET-ACCEPTANCE.md](BOOKLET-ACCEPTANCE.md). Test the actual registry and gates in the local harness, not a generic externally generated document. Negative tests use synthetic fixtures only: missing required knowledge, unsupported claim, missing independent exercise, more than two guided exercises, missing evidence, unresolved QA and stale hash must not be accepted. Use the existing tests and documented entry points; record actual results. Real D1T3 remains a separate production acceptance and requires a genuine new conversation for the no-memory claim.
+
+## Visual QA tests (required, not yet executed)
+Follow [VISUAL-QUALITY-GATE.md](VISUAL-QUALITY-GATE.md). Use synthetic negative controls: omitted source image with no disposition, missing asset, duplicate figure ID, missing source, erroneous decision branch, illegible reduced figure, aspect distortion, wrong anchor, split caption, stale list-of-figures page, missing rendered-page inspection or stale hash. Each must block final acceptance; record actual test/evidence separately from governance changes. Full human-scale inspection of actual candidate pages remains required even if automated checks pass.

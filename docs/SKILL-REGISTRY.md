@@ -17,3 +17,6 @@ Root QUALITY-GATES-2.3-fa.md overrides earlier conflicting rules; root QUALITY-G
 Never fall back to 1.1 production standard because 2.3 files are inaccessible. Record missing file and block production stage.
 
 Evidence: https://github.com/mjmadani07-dotcom/Local-System-Bridge/actions/runs/49407363016.
+
+## Mandatory DocNova visual governance overlay
+Read [VISUAL-QUALITY-GATE.md](VISUAL-QUALITY-GATE.md) with the current 2.3 references. This adds required visual intake, semantic verification and render evidence; it never replaces native quality gates or their precedence.
