@@ -21,3 +21,6 @@ Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](
 | DN-009 | 2026-12-15 | Mandatory single versioned Master Template for competency booklets; prohibit identity table and per-booklet design | Owner directive; reference observed D1T3; runtime enforcement pending |
 
 | DN-009 | 2026-12-15 | Mandatory single versioned Master Template for competency booklets; no identity table or per-booklet redesign | Owner directive; D1T3 observed layout baseline; executable integration pending |
+
+
+2026-12-15 — Corrected master v1.0.1 supersedes v1.0.0: recovered original archived technical guide and engine/booklet_config.json verified against Starter. Restore B Lotus / Times New Roman and native typography/margins. Preview fallback is not final conformity. Original source baseline, Windows sync, binary master and executable gates remain unverified.

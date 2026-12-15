@@ -33,10 +33,13 @@ A supported standalone workspace can be reconstructed from the owner's Library a
 
 
 ## Mandatory Master Template (2026-12-15)
-Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.
+Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.1.json](MASTER-TEMPLATE-v1.0.1.json). DN-COMPETENCY-MASTER v1.0.1 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.
 
 Next engineering milestone: create a clean reusable Word master with verified hash, implement profile resolution and MT conformance validation in the actual renderer/CLI, positive/negative regression tests and independent cold-start acceptance; migrate prior outputs only by versioned revisions.
 
 
 ## Master Template — 2026-12-15
-The mandatory collection-wide DN-COMPETENCY-MASTER v1.0.0 contract and MT0–MT3 are documented in docs/MASTER-TEMPLATE.md and docs/MASTER-TEMPLATE-v1.0.0.json. Read before booklet work. Next engineering milestone: clean reusable binary master, native profile resolution and conformance checks, negative controls (identity table, style drift, stale version, appendix mismatch, index errors), two distinct positive booklets and independent cold start. No runtime enforcement, local sync or retroactive conformity claimed.
+The mandatory collection-wide DN-COMPETENCY-MASTER v1.0.1 contract and MT0–MT3 are documented in docs/MASTER-TEMPLATE.md and docs/MASTER-TEMPLATE-v1.0.1.json. Read before booklet work. Next engineering milestone: clean reusable binary master, native profile resolution and conformance checks, negative controls (identity table, style drift, stale version, appendix mismatch, index errors), two distinct positive booklets and independent cold start. No runtime enforcement, local sync or retroactive conformity claimed.
+
+
+2026-12-15 — Corrected master v1.0.1 supersedes v1.0.0: recovered original archived technical guide and engine/booklet_config.json verified against Starter. Restore B Lotus / Times New Roman and native typography/margins. Preview fallback is not final conformity. Original source baseline, Windows sync, binary master and executable gates remain unverified.
