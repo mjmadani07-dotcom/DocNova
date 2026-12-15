@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-15",
+  "method": "same validator function executed with synthetic fixtures in JavaScript isolate; CLI wrapper not executed",
+  "tests": [
+    [
+      "positive KB0",
+      true
+    ],
+    [
+      "positive KB1",
+      true
+    ],
+    [
+      "empty catalog rejected",
+      true
+    ],
+    [
+      "missing disposition rejected",
+      true
+    ],
+    [
+      "filename-only rejected",
+      true
+    ],
+    [
+      "material gap rejected",
+      true
+    ],
+    [
+      "missing unit rejected",
+      true
+    ],
+    [
+      "early draft rejected",
+      true
+    ],
+    [
+      "local criteria universalized rejected",
+      true
+    ],
+    [
+      "missing KB1 locator rejected",
+      true
+    ]
+  ],
+  "native_integration": "not_run"
+}
