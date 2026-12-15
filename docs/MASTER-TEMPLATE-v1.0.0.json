@@ -2,99 +2,96 @@
   "schema_version": 1,
   "template_id": "DN-COMPETENCY-MASTER",
   "template_version": "1.0.0",
-  "scope": "competency-training collection",
+  "scope": "all competency-training booklets",
   "status": "mandatory_documented_contract",
-  "runtime_enforcement": "not_implemented_or_verified",
-  "native_renderer_profile": "competency_training",
-  "pack_precedence": "current actual pack and quality gates; report conflict, never silently override",
+  "runtime_enforcement": "pending",
   "reference": {
     "file": "D1T3-Review.docx",
     "sha256": "bd5136d926b9194758a433f094ebd702dd57ad4dabc749ba0a896e4996268879",
     "bytes": 598465,
-    "role": "observed design baseline; not certified final scientific publication or reusable binary master",
-    "structure_source": "competency-training/references/production-v2.1/Booklet-Template-v1.1.md"
+    "role": "observed layout baseline, not certified binary master",
+    "architecture": "competency-training/references/production-v2.1/Booklet-Template-v1.1.md"
   },
-  "layout": {
-    "page": {
-      "format": "A4",
-      "orientation": "portrait",
-      "width_mm": 210,
-      "height_mm": 297,
-      "margins_mm": {
-        "top": 22.5,
-        "bottom": 22.5,
-        "left": 22.5,
-        "right": 22.5
-      },
-      "header_mm": 12,
-      "footer_mm": 12
+  "renderer": "competency_training",
+  "page": {
+    "format": "A4",
+    "orientation": "portrait",
+    "width_mm": 210,
+    "height_mm": 297,
+    "margins_mm": {
+      "top": 22.5,
+      "bottom": 22.5,
+      "left": 22.5,
+      "right": 22.5
     },
-    "language": "fa-IR",
-    "direction": "RTL",
-    "fonts": {
-      "persian": "Noto Naskh Arabic",
-      "latin": "Liberation Serif",
-      "body_pt": 13,
-      "table_pt": 11,
-      "caption_pt": 11,
-      "chapter_pt": 18,
-      "knowledge_pt": 15,
-      "subheading_pt": 13,
-      "front_heading_pt": 16,
-      "cover_type_pt": 18,
-      "cover_title_pt": 24,
-      "cover_metadata_pt": 13,
-      "contents_entry_pt": 11.5,
-      "table_index_entry_pt": 10.5,
-      "figure_index_entry_pt": 11.5,
-      "appendix_index_entry_pt": 11.5
-    },
-    "body": {
-      "line_spacing": 1.15,
-      "space_after_pt": 5,
-      "color": "232323"
-    },
-    "headings": {
-      "color": "222222",
-      "line_spacing": 1.05,
-      "chapter_spacing_pt": {
-        "before": 14,
-        "after": 7
-      },
-      "knowledge_spacing_pt": {
-        "before": 11,
-        "after": 6
-      },
-      "subheading_spacing_pt": {
-        "before": 8,
-        "after": 5
-      }
-    },
-    "table": {
-      "header_fill": "D9E2F3",
-      "header_text": "203864",
-      "alternate_fill": "F5F7FA",
-      "border": "808080",
-      "border_pt": 0.5,
-      "cell_padding_twips": {
-        "top": 70,
-        "bottom": 70,
-        "start": 90,
-        "end": 90
-      },
-      "line_spacing": 1,
-      "rtl": true,
-      "repeat_header": true
-    },
-    "caption": {
-      "color": "222222",
-      "bold": true,
-      "table_position": "above",
-      "figure_position": "below"
-    },
-    "header": "verified booklet title",
-    "footer": "کتابچه آموزشی صلاحیت حرفه‌ای | ویرایش: [actual edition] | [page field]"
+    "header_mm": 12,
+    "footer_mm": 12
   },
+  "language": "fa-IR",
+  "direction": "RTL",
+  "fonts": {
+    "persian": "Noto Naskh Arabic",
+    "latin": "Liberation Serif",
+    "body_pt": 13,
+    "table_pt": 11,
+    "caption_pt": 11,
+    "chapter_pt": 18,
+    "knowledge_pt": 15,
+    "subheading_pt": 13,
+    "front_heading_pt": 16,
+    "cover_type_pt": 18,
+    "cover_title_pt": 24,
+    "cover_metadata_pt": 13,
+    "contents_entry_pt": 11.5,
+    "table_index_entry_pt": 10.5,
+    "figure_index_entry_pt": 11.5,
+    "appendix_index_entry_pt": 11.5
+  },
+  "body": {
+    "line_spacing": 1.15,
+    "space_after_pt": 5,
+    "color": "232323"
+  },
+  "headings": {
+    "color": "222222",
+    "line_spacing": 1.05,
+    "chapter_spacing_pt": {
+      "before": 14,
+      "after": 7
+    },
+    "knowledge_spacing_pt": {
+      "before": 11,
+      "after": 6
+    },
+    "subheading_spacing_pt": {
+      "before": 8,
+      "after": 5
+    }
+  },
+  "table": {
+    "header_fill": "D9E2F3",
+    "header_text": "203864",
+    "alternate_fill": "F5F7FA",
+    "border_color": "808080",
+    "border_pt": 0.5,
+    "cell_padding_twips": {
+      "top": 70,
+      "bottom": 70,
+      "start": 90,
+      "end": 90
+    },
+    "line_spacing": 1,
+    "rtl": true,
+    "repeat_header": true
+  },
+  "caption": {
+    "color": "222222",
+    "bold": true,
+    "table_position": "above",
+    "figure_position": "below"
+  },
+  "header": "verified booklet title",
+  "footer": "کتابچه آموزشی صلاحیت حرفه‌ای | ویرایش: [actual edition] | [page field]",
   "component_order": [
     "cover",
     "identity",
@@ -147,7 +144,7 @@
     "actual_targets_only": true,
     "exclude_identity_table": true,
     "verify_all_rendered_page_references": true,
-    "empty_lists": "omit fabricated entries; document pack-compatible uniform treatment; request collection-level decision if ambiguity",
+    "empty_lists": "no fabricated entries; follow current pack and record uniform collection-level decision",
     "update_after_edit": true
   },
   "target_collection_mean_pages": 80,
@@ -158,7 +155,7 @@
     "MT2",
     "MT3"
   ],
-  "required_project_evidence": [
+  "required_evidence": [
     "template_id",
     "template_version",
     "contract_commit",
@@ -172,5 +169,5 @@
     "exceptions",
     "gate_status"
   ],
-  "change_control": "one collection-wide version; no per-booklet redesign; owner approval for changes; historical outputs preserved; documented exception not a pass"
+  "change_control": "one collection-wide version; owner approval required for changes; preserve historical outputs; no per-booklet redesign"
 }
