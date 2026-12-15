@@ -50,3 +50,7 @@ Owner requested mandatory visual QA after D3T3 v1 omitted all 18 source media. A
 
 ## Mandatory Master Template (2026-12-15)
 Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.
+
+
+## Master Template — 2026-12-15
+The mandatory collection-wide DN-COMPETENCY-MASTER v1.0.0 contract and MT0–MT3 are documented in docs/MASTER-TEMPLATE.md and docs/MASTER-TEMPLATE-v1.0.0.json. Read before booklet work. Next engineering milestone: clean reusable binary master, native profile resolution and conformance checks, negative controls (identity table, style drift, stale version, appendix mismatch, index errors), two distinct positive booklets and independent cold start. No runtime enforcement, local sync or retroactive conformity claimed.
