@@ -24,3 +24,7 @@ Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](
 
 
 2026-12-15 — Corrected master v1.0.1 supersedes v1.0.0: recovered original archived technical guide and engine/booklet_config.json verified against Starter. Restore B Lotus / Times New Roman and native typography/margins. Preview fallback is not final conformity. Original source baseline, Windows sync, binary master and executable gates remain unverified.
+
+
+## 2026-12-15 — KB0/KB1 industrial context
+Owner clarified that predominantly SPGC procedures are mandatory contextual evidence for general Iranian gas refinery training, not site-specific requirements. Prior D3T1 v2 lacked documented KB use. Read docs/KNOWLEDGE-BASE-GATE.md and overlay v1.1.0. Strict order: standards-only analysis, KB0, PD0 independent public web, draft, native production, KB1. Evidence coverage and actual use required; confidentiality and scope protected. Standalone tools/validate-kb-gate.mjs function passed 10 synthetic fixture tests (docs/KB-GATE-VALIDATION-RECEIPT.json); actual Node CLI/native integration, Windows sync and real booklet KB0/KB1 execution remain pending. Future engineering: wire into native prepare/candidate gates, bind exact catalog and artifact hashes, run positive and negative end-to-end regression. Do not mark previous outputs compliant automatically.
