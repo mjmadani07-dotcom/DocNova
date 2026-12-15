@@ -19,3 +19,5 @@ Add entries rather than silently rewriting historical rationale. Mark proposed, 
 Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.
 
 | DN-009 | 2026-12-15 | Mandatory single versioned Master Template for competency booklets; prohibit identity table and per-booklet design | Owner directive; reference observed D1T3; runtime enforcement pending |
+
+| DN-009 | 2026-12-15 | Mandatory single versioned Master Template for competency booklets; no identity table or per-booklet redesign | Owner directive; D1T3 observed layout baseline; executable integration pending |
