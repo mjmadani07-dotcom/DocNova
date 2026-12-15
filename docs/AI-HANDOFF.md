@@ -33,8 +33,12 @@ Read [VISUAL-QUALITY-GATE.md](VISUAL-QUALITY-GATE.md) before production. VQ0/VQ1
 
 
 ## Mandatory Master Template (2026-12-15)
-Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.0.json](MASTER-TEMPLATE-v1.0.0.json). DN-COMPETENCY-MASTER v1.0.0 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.
+Read [MASTER-TEMPLATE.md](MASTER-TEMPLATE.md) and [MASTER-TEMPLATE-v1.0.1.json](MASTER-TEMPLATE-v1.0.1.json). DN-COMPETENCY-MASTER v1.0.1 is the collection-wide mandatory contract: MT0 before authoring, MT1 before render, MT2 actual rendered visual/indices/style QA, MT3 verified delivery. Text-only identity page; no per-booklet redesign. Record template version, hashes and evidence in quality/MASTER-TEMPLATE-CONFORMANCE.json. Runtime enforcement, binary master and Windows sync remain unverified; do not claim automated or retroactive conformity.
 
 
 ## Mandatory collection Master Template — 2026-12-15
-Read [Master Template](MASTER-TEMPLATE.md) and [machine-readable contract](MASTER-TEMPLATE-v1.0.0.json) before any competency booklet creation or revision. DN-COMPETENCY-MASTER v1.0.0 and MT0–MT3 are mandatory; record quality/MASTER-TEMPLATE-CONFORMANCE.json. No per-booklet redesign or identity table. Preserve pack precedence; stop affected gate on conflict. Governance only; executable enforcement and binary master are pending.
+Read [Master Template](MASTER-TEMPLATE.md) and [machine-readable contract](MASTER-TEMPLATE-v1.0.1.json) before any competency booklet creation or revision. DN-COMPETENCY-MASTER v1.0.1 and MT0–MT3 are mandatory; record quality/MASTER-TEMPLATE-CONFORMANCE.json. No per-booklet redesign or identity table. Preserve pack precedence; stop affected gate on conflict. Governance only; executable enforcement and binary master are pending.
+
+
+## Correction 2026-12-15 — restored inherited typography
+Version 1.0.1 supersedes 1.0.0. The recovered original technical guide and native engine/booklet_config.json require B Lotus, Times New Roman, Persian/Latin body 13/11 pt, 1.20 line spacing, 6 pt after, 0.6 cm first line, 2.5 cm simplex margins. D1T3 preview is not a font authority. Alternative fonts only for documented previews; no final MT conformance without actual target-font verification.

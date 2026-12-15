@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "template_id": "DN-COMPETENCY-MASTER",
+  "template_version": "1.0.1",
+  "scope": "all competency-training booklets",
+  "status": "mandatory_documented_contract",
+  "runtime_enforcement": "pending",
+  "reference": {
+    "file": "D1T3-Review.docx",
+    "sha256": "bd5136d926b9194758a433f094ebd702dd57ad4dabc749ba0a896e4996268879",
+    "bytes": 598465,
+    "role": "front-matter layout example only; not authority for typography, margins or renderer settings",
+    "architecture": "competency-training/references/production-v2.1/Booklet-Template-v1.1.md",
+    "authoritative_sources": [
+      {
+        "path": "plugins/docforge/skills/competency-training/references/production-v2.1/Markdown-Booklet-Technical-Guide-v1.1.md",
+        "sha256": "7c79f28b66519ba4ac8a3965b0950f9b067fc34baff059dab8c8fbb971d7b65b"
+      },
+      {
+        "path": "engine/booklet_config.json",
+        "sha256": "818a717c34eb0f702b8e8694a1a11def74f1b8fa2586f3edd818648893040e8f"
+      },
+      {
+        "path": "CODEX-WORKFLOW.md"
+      }
+    ],
+    "provenance": "Both source hashes match original DocForge-Codex-Starter.zip and restored isolated runtime; live Windows checkout not verified"
+  },
+  "renderer": "competency_training",
+  "page": {
+    "format": "A4",
+    "orientation": "portrait",
+    "width_mm": 210,
+    "height_mm": 297,
+    "margins_mm": {
+      "top": 25,
+      "bottom": 25,
+      "left": 25,
+      "right": 25
+    },
+    "header_mm": 12,
+    "footer_mm": 12,
+    "duplex": {
+      "default": false,
+      "inner_mm": 30,
+      "outer_mm": 25,
+      "top_mm": 25,
+      "bottom_mm": 25,
+      "mirror": true,
+      "rtl_binding": true
+    },
+    "landscape_exception": "wide table or map only"
+  },
+  "language": "fa-IR",
+  "direction": "RTL",
+  "fonts": {
+    "persian": "B Lotus",
+    "latin": "Times New Roman",
+    "body_pt": 13,
+    "table_pt": 11,
+    "caption_pt": 11,
+    "chapter_pt": 18,
+    "knowledge_pt": 15,
+    "subheading_pt": 13,
+    "front_heading_pt": 16,
+    "cover_type_pt": 18,
+    "cover_title_pt": 24,
+    "cover_metadata_pt": 13,
+    "contents_entry_pt": 11.5,
+    "table_index_entry_pt": 10.5,
+    "figure_index_entry_pt": 11.5,
+    "appendix_index_entry_pt": 11.5,
+    "latin_body_pt": 11,
+    "footnote_pt": 10,
+    "reference_pt": 10
+  },
+  "body": {
+    "line_spacing": 1.2,
+    "space_after_pt": 6,
+    "color": "232323",
+    "space_before_pt": 0,
+    "first_line_indent_cm": 0.6,
+    "alignment": "justify"
+  },
+  "headings": {
+    "color": "222222",
+    "line_spacing": 1.05,
+    "chapter_spacing_pt": {
+      "before": 14,
+      "after": 7
+    },
+    "knowledge_spacing_pt": {
+      "before": 11,
+      "after": 6
+    },
+    "subheading_spacing_pt": {
+      "before": 8,
+      "after": 5
+    }
+  },
+  "table": {
+    "header_fill": "D9E2F3",
+    "header_text": "203864",
+    "alternate_fill": "F5F7FA",
+    "border_color": "808080",
+    "border_pt": 0.5,
+    "cell_padding_twips": {
+      "top": 70,
+      "bottom": 70,
+      "start": 90,
+      "end": 90
+    },
+    "line_spacing": 1,
+    "rtl": true,
+    "repeat_header": true,
+    "prevent_row_split": true
+  },
+  "caption": {
+    "color": "222222",
+    "bold": true,
+    "table_position": "above",
+    "figure_position": "below"
+  },
+  "header": "short verified booklet title",
+  "footer": "کتابچه آموزشی صلاحیت حرفه‌ای | ویرایش واقعی | تاریخ موجود | [PAGE field]",
+  "component_order": [
+    "cover",
+    "identity",
+    "contents",
+    "table_index",
+    "figure_index",
+    "appendix_index",
+    "foreword",
+    "chapters",
+    "references",
+    "glossary",
+    "appendices"
+  ],
+  "identity": {
+    "layout": "paragraphs_only",
+    "table_allowed": false,
+    "bold_labels": true,
+    "fields": [
+      "عنوان",
+      "نوع اثر",
+      "کد آموزشی",
+      "حرفه",
+      "مخاطب",
+      "سطح مهارت",
+      "ویرایش",
+      "نام نویسنده/پدیدآورنده در صورت احراز",
+      "تاریخ و اطلاعات سازمانی در صورت احراز"
+    ],
+    "omit_unverified_fields": true
+  },
+  "chapter": {
+    "mapping": "one Step = one chapter; one Knowledge = one knowledge subchapter",
+    "sequence": [
+      "learning_objective",
+      "introduction",
+      "knowledge_list",
+      "knowledge_subchapters",
+      "chapter_summary"
+    ],
+    "knowledge_sequence": [
+      "theory_and_technical_content",
+      "worked_examples",
+      "guided_exercises",
+      "independent_exercise"
+    ],
+    "guided_exercises_min": 1,
+    "guided_exercises_max": 2
+  },
+  "indexes": {
+    "actual_targets_only": true,
+    "exclude_identity_table": true,
+    "verify_all_rendered_page_references": true,
+    "empty_lists": "no fabricated entries; follow current pack and record uniform collection-level decision",
+    "update_after_edit": true
+  },
+  "target_collection_mean_pages": 80,
+  "per_booklet_page_count_fixed": false,
+  "gates": [
+    "MT0",
+    "MT1",
+    "MT2",
+    "MT3"
+  ],
+  "required_evidence": [
+    "template_id",
+    "template_version",
+    "contract_commit",
+    "reference_or_master_sha256",
+    "resolved_renderer_config_sha256",
+    "font_availability",
+    "structural_and_style_audit",
+    "rendered_artifact_sha256",
+    "index_validation",
+    "page_inspection",
+    "exceptions",
+    "gate_status"
+  ],
+  "change_control": "one collection-wide version; owner approval required for changes; preserve historical outputs; no per-booklet redesign",
+  "supersedes": "1.0.0",
+  "native_fields": [
+    "TOC",
+    "SEQ",
+    "REF",
+    "PAGE",
+    "native footnotes",
+    "multilevel heading numbering"
+  ],
+  "visuals": {
+    "recommended_dpi": 300,
+    "maintain_aspect_ratio": true,
+    "grayscale_legibility": true
+  },
+  "font_fallback": {
+    "allowed_for": "explicitly labelled preview only; documented configuration",
+    "counts_as_final_conformance": false
+  },
+  "non_authoritative_style_details": "Colors, index sizes and spacing not specified in the recovered technical target/config are provisional layout defaults from v1.0.0; verify against native renderer and owner decisions before fixing as approved collection design.",
+  "native_config": {
+    "persian_font": "B Lotus",
+    "latin_font": "Times New Roman",
+    "body_size": 13,
+    "latin_body_size": 11,
+    "table_size": 11,
+    "caption_size": 11,
+    "footnote_size": 10,
+    "line_spacing": 1.2,
+    "paragraph_after": 6,
+    "first_line_cm": 0.6,
+    "margin_cm": 2.5,
+    "duplex": false,
+    "inner_margin_cm": 3,
+    "header_distance_cm": 1.2,
+    "footer_distance_cm": 1.2,
+    "cover_type": "کتابچه آموزشی صلاحیت حرفه‌ای"
+  }
+}
