@@ -9,7 +9,7 @@ import tempfile
 from .common import (ROOT, require, read, write, digest, encode, sha, filemap,
                      norm, substantial, inside)
 from .intake import verify, config
-from . import indexes
+from . import indexes, fields
 from .word import Word, W, A, R, style, txt, xml
 
 MASTER=ROOT/'docs/MASTER-TEMPLATE-v1.0.1.json'
@@ -148,8 +148,8 @@ def validate_styles(word):
         clean('\n'.join(txt(p) for p in story.iter(W+'p')))
     require(not any('comments' in n for n in word.other) and not any(
         e.tag in {W+'del',W+'ins',W+'altChunk'} for e in word.body.iter()),'Remove revision markup and comments')
-    fields=' '.join(e.text or '' for e in word.body.iter(W+'instrText'))
-    require('TOC' in fields and any('PAGE' in (e.text or '') for n,x in word.other.items()
+    fields.validate(word)
+    require(any('PAGE' in (e.text or '') for n,x in word.other.items()
             if 'footer' in n for e in x.iter(W+'instrText')), 'Dynamic page fields missing')
 
 def rendered(run,docx,md,job):
@@ -233,7 +233,16 @@ def paginate(run):
         data=pagination(docx,word,pdf)
         write(qa/'proof.pdf',pdf.read_bytes(),True)
         write(qa/'pagination.json',data,True)
-    return {'pages':len(data['pages']),'fonts':data['fonts'],'status':'AWAITING_PAGE_REVIEW'}
+    return {'pages':len(data['pages']),'fonts':data['fonts'],'status':'AWAITING_PAGE_REVIEW',
+            'layout':layout_status(data['fonts'])}
+
+def layout_status(fonts):
+    names=[re.sub('[^a-z]','',f.split('+')[-1].lower()) for f in fonts]
+    missing=[font for font in ('B Lotus','Times New Roman')
+             if not any(n.startswith(font.lower().replace(' ','')) for n in names)]
+    return dict(target_fonts_not_seen=missing,requires_word_repagination=bool(missing),
+                scope='PROVISIONAL_FONT_FALLBACK' if missing else 'RENDERED_PROOF',
+                warning='Update entire Word indexes and recheck pagination on the target system.' if missing else None)
 
 def pagination(docx,word,pdf):
     return dict(pdf_info(pdf),word_sha256=digest(docx),targets=indexes.anchors(word),
@@ -243,9 +252,6 @@ def final_pages(info,report,author):
     reviewed(report,author)
     require(report['word_sha256']==info['word_sha256'] and report['pdf_sha256']==info['pdf_sha256'],
             'Wrong Word or PDF review')
-    fonts=[re.sub('[^a-z]','',x.lower()) for x in info['fonts']]
-    require(any(f.startswith('blotus') for f in fonts) and any(f.startswith('timesnewroman') for f in fonts),
-            'Target fonts missing in actual PDF')
     require(info['pages'] and set(report['pages'])==set(info['pages']),'Full page inspection required')
     for n,key in info['pages'].items():
         row=report['pages'][n]
@@ -259,6 +265,7 @@ def final_pages(info,report,author):
                 and row['index_page']!=row['actual'],'Incorrect page reference '+key)
     for name in ('rights','position','readability','rtl','indexes','legal_and_scientific','edition','privacy'):
         require(report['checks'][name] is True, 'Unresolved review: '+name)
+    return layout_status(info['fonts'])
 
 def package(run):
     qa=run/'qa'
@@ -267,10 +274,10 @@ def package(run):
     info=read(qa/'pagination.json')
     require(info==pagination(docx,word,qa/'proof.pdf'),'Stale pagination')
     report=read(qa/'review.json')
-    final_pages(info,report,cfg['author'])
+    layout=final_pages(info,report,cfg['author'])
     name=cfg['code']+'-'+run.name+'-expert-review.docx'
     path=inside(run,'handoff/'+name)
-    receipt=dict(status='READY_FOR_EXPERT',publication_authorized=False,booklet=cfg['code'],
+    receipt=dict(status='READY_FOR_EXPERT',layout=layout,publication_authorized=False,booklet=cfg['code'],
                  artifact=name,sha256=digest(docx),pages=len(info['pages']),pdf_sha256=info['pdf_sha256'],
                  render=digest(qa/'render.json'),review=digest(qa/'review.json'),archive='PENDING')
     from .intake import snapshot
@@ -280,7 +287,8 @@ def package(run):
             resolved_renderer_config_sha256=digest(ROOT/'engine/booklet_config.json'),font_availability=info['fonts'],
             structural_and_style_audit=digest(qa/'render.json'),rendered_artifact_sha256=digest(docx),
             index_validation=digest(qa/'pagination.json'),page_inspection=digest(qa/'review.json'),
-            exceptions=[],gate_status='PASS_FOR_EXPERT_REVIEW')
+            exceptions=[layout['scope']] if layout['requires_word_repagination'] else [],
+            gate_status='PASS_FOR_EXPERT_REVIEW')
     require(set(receipt['template_review'])==set(template['required_evidence']),'Missing template evidence')
     write(path,docx.read_bytes())
     require(digest(path)==receipt['sha256'],'Copy mismatch')

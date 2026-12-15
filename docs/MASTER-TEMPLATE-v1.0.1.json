@@ -176,7 +176,8 @@
     "exclude_identity_table": true,
     "verify_all_rendered_page_references": true,
     "empty_lists": "no fabricated entries; follow current pack and record uniform collection-level decision",
-    "update_after_edit": true
+    "update_after_edit": true,
+    "word_fields": "Unlocked outer TOC fields for every applicable list, with updateFields on open. Retain calculated results for preview."
   },
   "target_collection_mean_pages": 80,
   "per_booklet_page_count_fixed": false,
@@ -216,8 +217,10 @@
     "grayscale_legibility": true
   },
   "font_fallback": {
-    "allowed_for": "explicitly labelled preview only; documented configuration",
-    "counts_as_final_conformance": false
+    "allowed_for": "Rendering, page review and editable DOCX delivery",
+    "docx_font_names": "Preserve B Lotus and Times New Roman even on hosts without them",
+    "counts_as_final_conformance": false,
+    "review_scope": "Flag provisional page layout in the external receipt. Recheck pagination on the target Word host."
   },
   "non_authoritative_style_details": "Use the pinned renderer for unspecified layout defaults and inspect the final proof.",
   "native_config": {

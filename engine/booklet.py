@@ -263,52 +263,17 @@ def postprocess(doc,title,meta,caps,tokens,notes,cfg):
     first=doc.paragraphs[0]
     for txt,size in [(cfg['cover_type'],18),(title,24)]+[(k+': '+v,13) for k,v in meta.items()]:
         p=first.insert_paragraph_before(txt); base.set_paragraph_alignment(p,WD_ALIGN_PARAGRAPH.CENTER,rtl=True); p.paragraph_format.space_before=Pt(28 if size==24 else 12); font(p,cfg,size,True)
-    indexes=[('فهرست مطالب','TOC \\o "1-3" \\t "Booklet Front,1,Booklet Appendix,2" \\h \\z')]
-    if any(v[1]=='tbl' for v in caps.values()): indexes.append(('فهرست جداول','TOC \\c "CTTable" \\h \\z'))
-    if any(v[1]=='fig' for v in caps.values()): indexes.append(('فهرست شکل‌ها','TOC \\c "CTFigure" \\h \\z'))
-    if appendix_count: indexes.append(('فهرست پیوست‌ها','TOC \\t "Booklet Appendix,1" \\h \\z'))
-    # Build navigable results as well as dynamic fields for readers that
-    # do not refresh empty Word tables of contents when opening a document.
-    groups={label:[] for label,_ in indexes}
-    for idx,par in enumerate(doc.paragraphs):
-        name=par.style.name
-        if name=='Caption':
-            label='فهرست جداول' if par.text.startswith('جدول') else 'فهرست شکل‌ها'
-        elif name=='Booklet Appendix':
-            label='فهرست پیوست‌ها'
-        elif name in ('Heading 1','Heading 2','Heading 3','Booklet Front'):
-            label='فهرست مطالب'
-        else:
-            continue
-        mark=f'DNTarget{idx}'
-        bookmark=el('bookmarkStart',id=30000+idx,name=mark)
-        par._p.insert(1 if par._p.pPr is not None else 0,bookmark)
-        par._p.append(el('bookmarkEnd',id=30000+idx))
-        groups[label].append((mark,par.text.strip()))
-    paragraph_style(doc,'Booklet Entry',11.5,cfg)
-    for label,field in indexes:
-        p=preface.insert_paragraph_before(label,style='Booklet Index'); p.paragraph_format.page_break_before=True; base.set_paragraph_alignment(p,WD_ALIGN_PARAGRAPH.RIGHT,rtl=True); font(p,cfg,16,True)
-        items=groups[label]
-        require(items,'Empty index '+label)
-        for ix,(mark,display) in enumerate(items):
-            p=preface.insert_paragraph_before(style='Booklet Entry')
-            base.set_paragraph_alignment(p,WD_ALIGN_PARAGRAPH.RIGHT,rtl=True)
-            p.paragraph_format.keep_together=True
-            p.paragraph_format.space_after=Pt(4)
-            if ix==0:
-                add_field(p,field)
-                end=p._p[-1]
-                p._p.remove(end)
-            p._p.append(el('bookmarkStart',id=40000+int(mark[8:]),name='DNEntry'+mark[8:]))
-            entry=p.add_run(display+'  …  ')
-            link=el('hyperlink',anchor=mark)
-            add_field(p,'PAGEREF '+mark+' \\h','?')
-            p._p.append(el('bookmarkEnd',id=40000+int(mark[8:])))
-            if ix==len(items)-1:
-                p._p.append(end)
-            font(p,cfg,10.5 if label=='فهرست جداول' else 11.5)
-            entry._r.addprevious(link)
-            link.append(entry._r)
+    from docnova import fields
+    indexes=[fields.CONTENTS]
+    if any(v[1]=='tbl' for v in caps.values()): indexes.append(fields.TABLES)
+    if any(v[1]=='fig' for v in caps.values()): indexes.append(fields.FIGURES)
+    if appendix_count: indexes.append(fields.APPENDICES)
+    for label in indexes:
+        p=preface.insert_paragraph_before(label,style='Booklet Index')
+        p.paragraph_format.page_break_before=True
+        base.set_paragraph_alignment(p,WD_ALIGN_PARAGRAPH.RIGHT,rtl=True)
+        font(p,cfg,16,True)
+    fields.build(doc._element.body,doc.settings.element,doc.styles.element)
     for tab in doc.tables:
         tab.alignment = 1
         pr=tab._tbl.tblPr

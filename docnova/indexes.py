@@ -6,6 +6,7 @@ import tempfile
 from zipfile import ZipFile
 from lxml import etree
 from .common import require, write
+from . import fields
 from .word import Word, W, txt, style
 
 def export(docx,folder):
@@ -22,8 +23,9 @@ def export(docx,folder):
 
 def anchors(word):
     result={}
+    fields.validate(word)
     for element in word.body:
-        if style(element) in ('Heading1','Heading2','Heading3','Caption','BookletAppendix','BookletFront'):
+        if any(e.get(W+'name','').startswith('DNTarget') for e in element.iter(W+'bookmarkStart')):
             keys=[b.get(W+'name') for b in element.iter(W+'bookmarkStart')
                   if (b.get(W+'name') or '').startswith('DNTarget')]
             require(len(keys)==1 and keys[0] not in result,'Missing or duplicate page anchor')

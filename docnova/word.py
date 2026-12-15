@@ -81,6 +81,7 @@ class Word:
 def inspect(path):
     word=Word(path)
     editions=[p[:85] for _,p in word.paras[:28] if p.startswith('ویرایش')]
-    return dict(sha256=sha(path.read_bytes()),chapters=len(word.chapters),units=len(word.units),
+    toc_count=sum((n.text or '').strip().startswith('TOC ') for n in word.body.iter(W+'instrText'))
+    return dict(toc_fields=toc_count,sha256=sha(path.read_bytes()),chapters=len(word.chapters),units=len(word.units),
                 tables=len(list(word.body.iter(W+'tbl'))),media=len(word.assets),
                 editions=editions,status='REVISION_INPUT',publication_authorized=False)

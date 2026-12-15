@@ -91,6 +91,9 @@ def dispatch(a):
             fonts={n:('detected' if n.lower() in families else 'missing') for n in fonts}
         return dict(version=VERSION,engine=engine_id(),pack=load_pack('competency-training').manifest['version'],
                     template=delivery.master()['template_version'],tools=cap,toolchain_available=all(cap.values()),fonts=fonts,publication_authorized=False)
+    if a.command=='index-copy':
+        from .upgrade import review_copy
+        return review_copy(a.content,a.code,a.output)
     if a.command=='inspect':
         return inspect(a.docx)
     if a.command=='inventory':
@@ -153,6 +156,10 @@ def parser():
     root=argparse.ArgumentParser(description=__doc__)
     sub=root.add_subparsers(dest='command',required=True)
     sub.add_parser('doctor')
+    cp=sub.add_parser('index-copy',help='Make a separate editable Word copy of a pinned baseline')
+    cp.add_argument('content',type=Path)
+    cp.add_argument('code')
+    cp.add_argument('output',type=Path)
     sub.add_parser('inspect').add_argument('docx',type=Path)
     sub.add_parser('inventory').add_argument('content',type=Path)
     for action in ['start','status',*ORDER,'shortlist','source','init','prepare','prepare-review',

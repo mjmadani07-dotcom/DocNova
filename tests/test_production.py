@@ -227,8 +227,11 @@ class Production(unittest.TestCase):
         self.assertEqual(json.loads(state)['next'],'kb0')
 
     def test_E08_missing_fonts(self):
-        with self.assertRaisesRegex(ValueError,'font'):
-            finish.final_pages(dict(word_sha256='a',pdf_sha256='x',fonts=['Fallback']),
+        self.assertTrue(finish.layout_status(['LiberationSerif'])['requires_word_repagination'])
+        self.assertFalse(finish.layout_status(['ABCDEF+BLotus','TimesNewRomanPSMT'])['requires_word_repagination'])
+        self.assertEqual(finish.layout_status(['BLotus'])['target_fonts_not_seen'],['Times New Roman'])
+        with self.assertRaisesRegex(ValueError,'page'):
+            finish.final_pages(dict(word_sha256='a',pdf_sha256='x',fonts=['Fallback'],pages={}),
                             dict(word_sha256='a',pdf_sha256='x',reviewer='b',findings=[]),'a')
 
     def test_E09_changed_source(self):
@@ -291,5 +294,16 @@ class Production(unittest.TestCase):
         if shutil.which('soffice'):
             self.assertGreater(finish.paginate(self.run)['pages'],0)
         with self.assertRaises(FileNotFoundError):finish.package(self.run)
+        info=read(self.run/'qa/pagination.json')
+        checks='rights position readability rtl indexes legal_and_scientific edition privacy'.split()
+        review=dict(word_sha256=info['word_sha256'],pdf_sha256=info['pdf_sha256'],
+            reviewer='test-checker',findings=[],checks=dict.fromkeys(checks,True),
+            pages={k:{'pass':True,'observation':WHY,'sha256':v} for k,v in info['pages'].items()},
+            index=info['resolved'])
+        write(self.run/'qa/review.json',review)
+        receipt=finish.package(self.run)
+        self.assertFalse(receipt['publication_authorized'])
+        self.assertEqual(receipt['layout'],finish.layout_status(info['fonts']))
+        self.assertEqual((self.run/'handoff'/receipt['artifact']).read_bytes(),self.proof.read_bytes())
         with self.proof.open('ab') as stream: stream.write(b'!')
         with self.assertRaisesRegex(ValueError,'changed'):finish.proof(self.run)
