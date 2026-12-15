@@ -3,8 +3,8 @@
   "template_id": "DN-COMPETENCY-MASTER",
   "template_version": "1.0.1",
   "scope": "all competency-training booklets",
-  "status": "mandatory_documented_contract",
-  "runtime_enforcement": "pending",
+  "status": "active",
+  "runtime_enforcement": "docnova.delivery with independent rendered-page review",
   "reference": {
     "file": "D1T3-Review.docx",
     "sha256": "bd5136d926b9194758a433f094ebd702dd57ad4dabc749ba0a896e4996268879",
@@ -24,7 +24,7 @@
         "path": "CODEX-WORKFLOW.md"
       }
     ],
-    "provenance": "Both source hashes match original DocForge-Codex-Starter.zip and restored isolated runtime; live Windows checkout not verified"
+    "provenance": "Pinned technical guide and native renderer configuration"
   },
   "renderer": "competency_training",
   "page": {
@@ -219,7 +219,7 @@
     "allowed_for": "explicitly labelled preview only; documented configuration",
     "counts_as_final_conformance": false
   },
-  "non_authoritative_style_details": "Colors, index sizes and spacing not specified in the recovered technical target/config are provisional layout defaults from v1.0.0; verify against native renderer and owner decisions before fixing as approved collection design.",
+  "non_authoritative_style_details": "Use the pinned renderer for unspecified layout defaults and inspect the final proof.",
   "native_config": {
     "persian_font": "B Lotus",
     "latin_font": "Times New Roman",

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "competency-training",
+  "version": "2.3",
+  "title": "کتابچه آموزشی صلاحیت حرفه‌ای",
+  "adapter": "competency",
+  "renderer": "competency_training",
+  "references": [
+    "references/production-policy.md",
+    "references/production-v2.1/Booklet-Template-v1.1.md",
+    "references/production-v2.1/DACUM-SCID-Learning-Guide-Production-Standard-v2.1.md",
+    "references/production-v2.1/Editorial-Style-Guide-v1.1.md",
+    "references/production-v2.1/Markdown-Booklet-Technical-Guide-v1.1.md",
+    "references/quality-gates-v2.2.md",
+    "references/quality-gates-v2.3.md"
+  ],
+  "sections": [],
+  "unit_labels": [
+    "محتوای نظری و فنی",
+    "مثال‌ها",
+    "تمرین با راهنما",
+    "تمرین مستقل"
+  ],
+  "target_average_pages": 80
+}

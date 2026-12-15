@@ -1,24 +1,7 @@
-# Architecture — initial reference model
+# Production boundaries
 
-Status: provisional, to be mapped to the actual copied source.
+DocNova owns the local CLI, validators, skills and renderer. DocNova-Content owns original inputs, the shared evidence collection, private review evidence and Word artifacts. Keep the checkouts separate. Preserve the original DocForge sources and attribution. The native engine is derived from the owner-supplied DocForge-Codex Starter and updates 2.2 and 2.3.
 
-| Layer | Responsibility |
-|---|---|
-| Desktop UI | Source selection, document editor, settings, previews, workflow control |
-| Ingestion | Local extraction, provenance, asset IDs, supported tables/equations/images, optional OCR |
-| Document model | Markdown/structured text, source references, asset mapping, validation |
-| AI adapters | Optional provider interfaces, explicit consent, model discovery, bounded/cancellable requests |
-| Conversion engine | Deterministic Markdown-to-Word pipeline and template/style configuration |
-| Projects | Local persistence, recovery, revisions and asset portability |
-| Platform integration | Windows launcher, local settings, OS credential store, optional Word/Pandoc/OCR |
+docnova.intake binds ordered inputs to content hashes. docforge composes scoped evidence and unit reviews. codex_candidate verifies assembly. docnova.delivery checks the native Word and rendered proof. Receipts detect accidental changes. They are local records, not authenticated reviewer signatures or proof of scientific validity. The engine does not make model calls. Authorized agents supply research and reviews.
 
-Predecessor repository documentation describes Python, PySide6, Pandoc and optional Word COM/Tesseract. Verify exact modules, versions and dependencies in DocNova rather than assuming these match the local copy.
-
-## Isolation boundary
-Audit application metadata, package entry point, settings directory, OS credential service names, log/cache/temp paths, default output location, installer IDs and file associations. Shared read-only OS dependencies may be acceptable; shared mutable application state is not. Do not migrate or copy saved credentials automatically.
-
-## Data flow and trust
-Treat imported content and AI outputs as untrusted data; validate structure and paths. Keep local conversion offline. Network calls must be deliberate, bounded and directed to the configured provider. Credentials belong in the OS credential store. No real documents or secrets in Git or test fixtures.
-
-## Required architecture evidence
-Create an actual module map, dependency inventory, runtime-path inventory and source-to-output sequence after inspecting the copy. Document limitations and integration points with source paths and test references.
+For a collection change, verify original files, provenance, current versions, unit mappings and exceptions in the private repository. Update docnova/collection.json only after independent review. Recheck inventory and tests. Never auto-trust regenerated hashes.

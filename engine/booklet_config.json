@@ -1,0 +1,18 @@
+{
+  "persian_font": "B Lotus",
+  "latin_font": "Times New Roman",
+  "body_size": 13,
+  "latin_body_size": 11,
+  "table_size": 11,
+  "caption_size": 11,
+  "footnote_size": 10,
+  "line_spacing": 1.2,
+  "paragraph_after": 6,
+  "first_line_cm": 0.6,
+  "margin_cm": 2.5,
+  "duplex": false,
+  "inner_margin_cm": 3,
+  "header_distance_cm": 1.2,
+  "footer_distance_cm": 1.2,
+  "cover_type": "کتابچه آموزشی صلاحیت حرفه‌ای"
+}

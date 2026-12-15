@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "engineering-report",
+  "version": "0.1",
+  "title": "گزارش فنی و مهندسی",
+  "adapter": "ordered",
+  "renderer": "technical",
+  "references": [
+    "references/policy.md"
+  ],
+  "sections": [
+    {
+      "id": "purpose",
+      "title": "هدف و دامنه"
+    },
+    {
+      "id": "method",
+      "title": "روش و مبانی"
+    },
+    {
+      "id": "analysis",
+      "title": "داده‌ها و تحلیل"
+    },
+    {
+      "id": "conclusion",
+      "title": "نتایج و پیشنهادها"
+    }
+  ],
+  "unit_labels": [],
+  "target_average_pages": null
+}

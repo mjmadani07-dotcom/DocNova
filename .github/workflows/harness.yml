@@ -1,0 +1,32 @@
+name: DocNova harness
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install local rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libreoffice-writer pandoc fonts-dejavu-core fonts-liberation
+          python -m pip install -r requirements-codex.txt
+      - name: Check software with synthetic data
+        run: |
+          python -m docnova doctor
+          python -m unittest discover -s tests -v

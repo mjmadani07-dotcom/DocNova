@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+.env
+settings.json
+
+qa-reports/
+
+# Competency working data may contain confidential source extracts.
+competency-state.json
+accepted-units.json
+examples/competency/demo/work/
+private-workspace/
+
+# Local harness work contains private sources, drafts and review records.
+harness-state.json
+harness-accepted-units.json
+harness-work/
+assembled-candidate.md
+
+# Codex local production workspace. gitignore is not an access-control mechanism.
+/projects/
+/knowledge-base/

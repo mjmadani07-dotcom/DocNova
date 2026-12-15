@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "standard-operating-procedure",
+  "version": "0.1",
+  "title": "دستورالعمل اجرایی",
+  "adapter": "ordered",
+  "renderer": "technical",
+  "references": [
+    "references/policy.md"
+  ],
+  "sections": [
+    {
+      "id": "scope",
+      "title": "هدف و دامنه کاربرد"
+    },
+    {
+      "id": "responsibilities",
+      "title": "مسئولیت‌ها و پیش‌نیازها"
+    },
+    {
+      "id": "execution",
+      "title": "مراحل اجرا و نقاط کنترل"
+    },
+    {
+      "id": "records",
+      "title": "سوابق و پیگیری"
+    }
+  ],
+  "unit_labels": [],
+  "target_average_pages": null
+}

@@ -1,0 +1,25 @@
+{
+  "plan": "plan.json",
+  "allocation": "allocation.json",
+  "scopes": [
+    "DEMO:SITE"
+  ],
+  "as_of": "2026-12-03",
+  "max_attempts": 3,
+  "sources": [
+    {
+      "path": "local-reference.md",
+      "meta": {
+        "id": "DEMO-01",
+        "title": "مرجع کاملاً فرضی",
+        "issuer": "نمونه آموزشی غیرسازمانی",
+        "kind": "technical_reference",
+        "scope": [
+          "DEMO:SITE"
+        ],
+        "access": "local_only"
+      }
+    }
+  ],
+  "pack": "competency-training"
+}

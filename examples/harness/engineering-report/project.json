@@ -1,0 +1,24 @@
+{
+  "pack": "engineering-report",
+  "plan": "plan.json",
+  "allocation": "allocation.json",
+  "scopes": [
+    "DEMO:SITE"
+  ],
+  "as_of": "2026-12-03",
+  "sources": [
+    {
+      "path": "reference.md",
+      "meta": {
+        "id": "DEMO-REPORT",
+        "title": "مثال فرضی",
+        "issuer": "نمونه آموزشی",
+        "kind": "case_data",
+        "scope": [
+          "DEMO:SITE"
+        ],
+        "access": "local_only"
+      }
+    }
+  ]
+}

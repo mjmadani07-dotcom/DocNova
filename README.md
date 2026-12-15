@@ -1,39 +1,16 @@
 # DocNova
 
-Independent desktop-first document engineering and automation platform. DocNova starts from a copied predecessor snapshot, but has its own identity, repository, development direction and release history.
+A local production harness for Persian competency booklets. The controlled workflow produces editable Word files for expert review. The private [DocNova-Content](https://github.com/mjmadani07-dotcom/DocNova-Content) checkout holds the standards, shared evidence and versioned Word inputs.
 
-**Status:** Phase 0 — Independent Baseline (2026-12-14). Governance documentation is the first repository milestone; the runnable source baseline has not yet been published or independently tested.
+## Setup
 
-## Start here
+Use Python 3.11 or 3.12 in a dedicated virtual environment, Git, Node.js 20+, Pandoc and LibreOffice with `soffice` on PATH. Install licensed B Lotus and Times New Roman fonts on the rendering host. Use UTF-8 on Windows. Keep both repositories in separate directories. No service, model SDK or API key is needed by the local engine.
 
-- [Agent instructions](AGENTS.md)
-- [Current status](docs/CURRENT-STATUS.md)
-- [AI handoff](docs/AI-HANDOFF.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Product vision](docs/PRODUCT-VISION.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Testing](docs/TESTING.md)
-- [Definition of done](docs/DEFINITION-OF-DONE.md)
-- [Decision log](docs/DECISIONS.md)
-- [Backlog](docs/BACKLOG.md)
-- [Changelog](docs/CHANGELOG.md)
+```sh
+python -m pip install -r requirements-codex.txt
+python -m docnova doctor
+python -m unittest discover -s tests
+python -m docnova inventory ../DocNova-Content
+```
 
-Local development root: `D:\Development\DocNova`. GitHub: `mjmadani07-dotcom/DocNova` (private). Never modify the original project.
-
-Setup and launch instructions must be verified from the actual copied source and recorded before the first runnable release.
-
-## Document production
-Read [AGENTS](AGENTS.md), [AI handoff](docs/AI-HANDOFF.md), [skill registry](docs/SKILL-REGISTRY.md) and [booklet acceptance protocol](docs/BOOKLET-ACCEPTANCE.md). The actual inherited pack and Quality Gates live in the local checkout; do not use a generic template or alternate converter as a successful harness test.
-
-## Private content archive
-[DocNova-Content](https://github.com/mjmadani07-dotcom/DocNova-Content) contains per-booklet inputs and shared knowledge-base intake. Software and content stay separate. Follow the content archive contract and actual DocNova Harness. No automatic synchronization or binary reading is implied.
-
-
-## Mandatory Master Template — owner directive 2026-12-15
-Read [Master Template](docs/MASTER-TEMPLATE.md) and [versioned machine-readable contract](docs/MASTER-TEMPLATE-v1.0.1.json) before any competency booklet creation or revision. Apply DN-COMPETENCY-MASTER v1.0.1 and MT0–MT3; record quality/MASTER-TEMPLATE-CONFORMANCE.json. No per-booklet layout invention, especially no identity table. Preserve current pack and quality-gate precedence; record conflicts and stop affected gate. This is a documented governance overlay, not proof of executable enforcement or binary template registration.
-
-
-## Master Template — 2026-12-15
-The mandatory collection-wide DN-COMPETENCY-MASTER v1.0.1 contract and MT0–MT3 are documented in docs/MASTER-TEMPLATE.md and docs/MASTER-TEMPLATE-v1.0.1.json. Read before booklet work. Next engineering milestone: clean reusable binary master, native profile resolution and conformance checks, negative controls (identity table, style drift, stale version, appendix mismatch, index errors), two distinct positive booklets and independent cold start. No runtime enforcement, local sync or retroactive conformity claimed.
-
-Use original B Lotus/Times New Roman target profile; v1.0.0 is superseded. Substitution permits a labelled preview only, not final visual acceptance.
+The inventory is a collection maintenance check. Production opens one assignment at a time. [Start or resume a booklet](CODEX-WORKFLOW.md) · [Acceptance](docs/BOOKLET-ACCEPTANCE.md) · [Architecture](docs/ARCHITECTURE.md)
