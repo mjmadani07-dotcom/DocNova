@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass,asdict
 from pathlib import Path
 import json,re
+from docnova import workgroup
 from . import competency as ct, unit_workflow as wf, knowledge_sources as ks, skill_packs as sp, codex_quality as cq, quality23 as q23, revision23 as rv
 
 @dataclass
@@ -41,7 +42,7 @@ class Job:
     def rules(self):
         if self.pack.manifest['adapter']=='competency':
             return ('تنها واحد جاری را بررسی کن. کاربرد صنعتی را از استناد علمی جدا نگه دار. نام مؤلف و سابقه تولید وارد متن نشود. '
-                    'برای جدول، تصویر و پانویس به راهنمای نگارش مراجعه کن. متن قبلی فقط ماده بازنگری است.\n')
+                    'برای جدول، تصویر و پانویس به راهنمای نگارش مراجعه کن. در صورت دریافت متن کارگروه، همان متن مبنای تألیف است. نسخهٔ تولیدشدهٔ قبلی فقط برای مقایسه است.\n')
         return '--- قرارداد مشترک Markdown ---\n'+self.shared_rules+'\n--- قواعد بسته تخصصی (مخصوص تولید، نه متن مخاطب) ---\n'+self.pack.policy+'\n'
     def author(self,state,uid,packet):
         self.check(state); u=state['units'][uid]
@@ -53,9 +54,11 @@ class Job:
                 'دامنه الزام را تعمیم نده؛ ادعای فنی، قانونی یا ایمنی بدون شاهد معتبر نساز. '
                 'ایرادهای بازبین را اصلاح کن و محتوای داخلی تولید را در متن مخاطب درج نکن. برچسب‌های لازم را مطابق طرح رعایت کن.\n'
                 +json.dumps({'document':self.plan['title'],'section':dict(self.units)[uid],'requirements':self.required(uid),'required_labels':self.pack.manifest['unit_labels'],'previous_findings':prior},ensure_ascii=False)+'\n--- شواهد ---\n'+packet)
+        if workgroup.basis(self):
+            prompt=workgroup.prompt(self,uid)+prompt
         return self.rules()+prompt+(cq.prompt_rules(self.quality['research']['units'][uid]) if self.quality else '')+(q23.rules(self.quality['adequacy']['units'][uid],self.quality['revision']['units'].get(uid)) if self.quality and 'adequacy' in self.quality else '')
     def reviewer_prompt(self,uid,draft,packet):
-        return self.rules()+(ct.review_prompt(draft,packet,self.required(uid)) if self.pack.manifest['adapter']=='competency' else wf.review_prompt(draft,packet,self.required(uid)))+(cq.reviewer_rules(self.quality['research']['units'][uid]) if self.quality else '')+(q23.reviewer_rules(self.quality['adequacy']['units'][uid]) if self.quality and 'adequacy' in self.quality else '')
+        return self.rules()+workgroup.prompt(self,uid,review=True)+(ct.review_prompt(draft,packet,self.required(uid)) if self.pack.manifest['adapter']=='competency' else wf.review_prompt(draft,packet,self.required(uid)))+(cq.reviewer_rules(self.quality['research']['units'][uid]) if self.quality else '')+(q23.reviewer_rules(self.quality['adequacy']['units'][uid]) if self.quality and 'adequacy' in self.quality else '')
     def review(self,state,uid,draft,report,reviewer):
         self.check(state)
         findings=wf.evaluate_review(draft,report,self.sources,self.scopes,self.as_of,self.required(uid))
@@ -109,6 +112,7 @@ def load_job(project,pack_directory=None):
         if governed:
             from docnova.common import read
             from docnova.word import Word
+            quality['workgroup']=workgroup.binding(folder,cfg,dict(units))
             revision=read(folder/'run.json')['mode']=='revision'
             base=Word(folder/'work/revision-baselines/input.docx').mapping(units,read(folder/'work/revision-baselines/aliases.json')) if revision else {}
             quality['revision']={'record':{'mode':'revision' if revision else 'new','chain':chain},'units':base}
@@ -120,6 +124,14 @@ def load_job(project,pack_directory=None):
     sources=[]
     for row in cfg['sources']:
         meta=dict(row['meta']); meta['scope']=tuple(meta.get('scope',[])); sources.append(ks.ingest_file(sp.contained(folder,row['path']),ks.SourceMeta(**meta)))
+    if governed and quality.get('workgroup'):
+        editorial=quality['workgroup']
+        primary=next(s for s in sources if s.meta.id==editorial['source_id'])
+        if primary.text_sha256!=editorial['text_sha256']:
+            raise ValueError('Workgroup extraction changed since import')
+        for uid,value in quality['revision']['units'].items():
+            if len(value)>2800:
+                quality['revision']['units'][uid]=value[:2800]+'\n[ادامه برای مقایسه در work/revision-baselines/'+uid+'.txt]'
     if len({s.meta.id for s in sources})!=len(sources): raise ValueError('Duplicate source IDs')
     rules=(app_root()/'resources/Markdown_Generation_Guideline.md').read_text(encoding='utf-8-sig')
     max_attempts=cfg.get('max_attempts',3)

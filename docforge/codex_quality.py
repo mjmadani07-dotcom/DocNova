@@ -122,7 +122,10 @@ def packet(job, uid):
             key=(e.source_id,e.start_line,e.end_line)
             if key not in seen: excerpts.append(e); seen.add(key)
             if sum(x.source_id==sid for x in excerpts)>=4: break
-    return ks.evidence_packet(job.sources,excerpts,job.scopes,job.as_of,external=True,consent_ids=u['source_ids'])
+    from docnova import workgroup
+    research=ks.evidence_packet(job.sources,excerpts,job.scopes,job.as_of,external=True,consent_ids=u['source_ids'])
+    first=workgroup.packet(job,uid)
+    return json.dumps(first+json.loads(research),ensure_ascii=False,indent=2) if first else research
 
 
 def word_count(text):
@@ -191,11 +194,12 @@ def review_issues(job,uid,draft,report):
         r=dims.get(k,{}) if isinstance(dims,dict) else {}
         if r.get('adequate') is not True or not passage(r) or len(str(r.get('reason','')).strip())<25: fail('Quality dimension not demonstrated: '+k)
     if not any(c.get('kind') in {'technical','normative','safety'} and c.get('evidence') for c in report.get('claims',[])): fail('No technical claim-level evidence; factual training unit requires explicit checked claims')
-    return errors
+    from docnova import workgroup
+    return errors+workgroup.review_issues(job,uid,draft,report)
 
 
 def prompt_rules(spec):
-    return '\n--- الزامات سخت‌گیرانه نسخه ۲.۲ ---\n'+json.dumps(spec,ensure_ascii=False,indent=2)+'''\nاز پیش‌نویس فقط پس از تحلیل مستقل و پژوهش استفاده شود. نثر نظری تشریحی و سوم‌شخص باشد؛ از خطاب مستقیم و فعل امر در متن نظری پرهیز شود. تمرین یا هشدار واقعی ایمنی استثناست. مثال حل‌شده شامل زمینه، ورودی، استدلال، نتیجه و تفسیر است. تمرین هدایت‌شده شامل داده و گام‌های راهنمایی است، نه تکرار مثال؛ تمرین مستقل دارای داده، خروجی مورد انتظار و معیار خودکنترلی باشد. منابع منتخب واقعاً در متن به کار روند و ارجاع علمی قابل ردیابی داشته باشند. عناصر بصری و فرمول‌های برنامه‌ریزی‌شده تولید و به متن متصل شوند. حد واژه صرفاً آستانه تشخیص کم‌عمقی است؛ متن را با مطلب تکراری پر نکنید.\n'''
+    return '\n--- الزامات سخت‌گیرانه نسخه ۲.۲ ---\n'+json.dumps(spec,ensure_ascii=False,indent=2)+'''\nپس از تحلیل مستقل، در صورت وجود پیش‌نویس کارگروه، تألیف را از آن آغاز کن. راستی‌آزمایی مطلب صحیح به افزودن متن تازه نیاز ندارد. نثر نظری تشریحی و سوم‌شخص باشد؛ از خطاب مستقیم و فعل امر در متن نظری پرهیز شود. تمرین یا هشدار واقعی ایمنی استثناست. مثال حل‌شده شامل زمینه، ورودی، استدلال، نتیجه و تفسیر است. تمرین هدایت‌شده شامل داده و گام‌های راهنمایی است، نه تکرار مثال؛ تمرین مستقل دارای داده، خروجی مورد انتظار و معیار خودکنترلی باشد. استناد علمی را به همان مطلب مرتبط متصل کن. یافتهٔ نامرتبط را برای افزایش حجم وارد متن نکن. عناصر بصری و فرمول‌های برنامه‌ریزی‌شده تولید و به متن متصل شوند. حد واژه صرفاً آستانه تشخیص کم‌عمقی است؛ متن را با مطلب تکراری پر نکنید.\n'''
 
 
 def reviewer_rules(spec):

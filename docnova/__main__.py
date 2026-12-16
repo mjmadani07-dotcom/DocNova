@@ -30,6 +30,9 @@ def progress(run):
     for i,s in enumerate(ORDER):
         if not receipt(run,s).exists():
             if i: verify(run,ORDER[i-1])
+            if s=='bind' and (run/'work/planning/DRAFT-SOURCE.json').exists():
+                result['editorial_basis']='workgroup'
+                result['draft_map']='work/planning/DRAFT-MAP.json'
             return dict(result,next=s)
     verify(run)
     state=run/'harness-state.json'
@@ -107,6 +110,10 @@ def dispatch(a):
         return progress(run)
     if action in ORDER:
         return {'sealed':advance(run,action,getattr(a,'draft',None))}
+    if action=='draft-lines':
+        from .workgroup import window
+        verify(run,'import')
+        return window(run,a.line,a.limit)
     if action in ('shortlist','source'):
         verify(run,'standards')
         cfg,repo=config(run)
@@ -162,7 +169,7 @@ def parser():
     cp.add_argument('output',type=Path)
     sub.add_parser('inspect').add_argument('docx',type=Path)
     sub.add_parser('inventory').add_argument('content',type=Path)
-    for action in ['start','status',*ORDER,'shortlist','source','init','prepare','prepare-review',
+    for action in ['start','status',*ORDER,'shortlist','source','draft-lines','init','prepare','prepare-review',
                    'review','reconcile','assemble','render','paginate','package','archive']:
         p=sub.add_parser(action)
         p.add_argument('run')
@@ -171,6 +178,9 @@ def parser():
             p.add_argument('--mode',choices=['new','revision'],required=True)
             for arg in ('code','author','competency','assessment'):
                 p.add_argument('--'+arg,required=True)
+        if action=='draft-lines':
+            p.add_argument('--line',type=int,default=1)
+            p.add_argument('--limit',type=int,default=20)
         if action=='shortlist': p.add_argument('--all',action='store_true')
         if action=='source':
             p.add_argument('key')

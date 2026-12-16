@@ -9,7 +9,7 @@ import tempfile
 from .common import (ROOT, require, read, write, digest, encode, sha, filemap,
                      norm, substantial, inside)
 from .intake import verify, config
-from . import indexes, fields
+from . import indexes, fields, workgroup
 from .word import Word, W, A, R, style, txt, xml
 
 MASTER=ROOT/'docs/MASTER-TEMPLATE-v1.0.1.json'
@@ -38,6 +38,7 @@ def precheck(run,md,job,state):
     p=run/'work/planning'
     decisions=read(p/'RECONCILIATION.json')
     reviewed(decisions,cfg['author'])
+    workgroup.review_omissions(job,decisions)
     require(decisions['candidate_sha256']==sha(md.encode()),'Stale candidate reconciliation')
     clean(md)
     identity=md.split('## شناسنامه',1)[1].split('## پیش‌گفتار',1)[0]
@@ -155,6 +156,7 @@ def validate_styles(word):
 def rendered(run,docx,md,job):
     word=Word(docx)
     word.mapping(job.units)
+    workgroup.check_word(job,read(run/'harness-state.json'),word)
     require([norm(t) for t in word.chapters]==[norm(x['title']) for x in job.plan['steps']],'Chapter mismatch')
     validate_styles(word)
     rec=read(run/'work/planning/RECONCILIATION.json')
@@ -282,6 +284,9 @@ def package(run):
                  render=digest(qa/'render.json'),review=digest(qa/'review.json'),archive='PENDING')
     from .intake import snapshot
     template=master()
+    if (run/workgroup.MAP).exists():
+        receipt['editorial_basis']=dict(kind='workgroup',source_sha256=read(run/workgroup.SOURCE)['file_sha256'],
+                mapping_sha256=digest(run/workgroup.MAP),review_state_sha256=digest(run/'harness-state.json'))
     receipt['template_review']=dict(template_id=template['template_id'],template_version=template['template_version'],
             contract_commit=snapshot(ROOT),reference_or_master_sha256=digest(MASTER),
             resolved_renderer_config_sha256=digest(ROOT/'engine/booklet_config.json'),font_availability=info['fonts'],

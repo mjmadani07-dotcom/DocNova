@@ -42,7 +42,7 @@ class Production(unittest.TestCase):
         inputs=repo/'booklets'/self.code/'inputs'
         doc(inputs/'CS.docx',WHY+' استاندارد شایستگی')
         doc(inputs/'AS.docx',WHY+' استاندارد ارزشیابی')
-        doc(inputs/'draft.docx',WHY+' پیش نویس')
+        doc(inputs/'draft.docx',QUOTE)
         kb='knowledge-base/inbox/one.docx'
         doc(repo/kb,QUOTE)
         kb_id=blob((repo/kb).read_bytes())
@@ -83,7 +83,7 @@ class Production(unittest.TestCase):
         self.f.setUp()
         self.addCleanup(self.f.tearDown)
 
-    def until(self,stage='bind'):
+    def until(self,stage='bind',extra_reference=False):
         r=self.run
         p=self.p
         gate.advance(r,'standards')
@@ -96,6 +96,11 @@ class Production(unittest.TestCase):
         self.web=data_gate([dict(id='REF',public_query='instrument calibration',issuer='Test',
             edition='1',locator='p1',url='https://example.org/test',verified=True,applicability=WHY,
             evidence=QUOTE,sha256=digest(web),accessed_at=stamp())])
+        if extra_reference:
+            extra=web.with_name('EXTRA.md')
+            write(extra,WHY.encode())
+            self.web['units'][UID].append(dict(self.web['units'][UID][0],id='EXTRA',
+                url='https://example.org/extra',evidence=WHY,sha256=digest(extra)))
         write(p/'PRE-DRAFT-RESEARCH.json',self.web)
         gate.advance(r,'pd0')
         if stage=='pd0':return
@@ -111,11 +116,16 @@ class Production(unittest.TestCase):
                            scope=['SITE'],access='external_allowed')))
             rows.append(dict(origin='project',path='inputs/'+path,source_id=sid,decision='use',
                         reason=WHY,codex_processing_authorized=True,authorization_basis=WHY))
+        if extra_reference:
+            rows.append(dict(origin='project',path='inputs/references/EXTRA.md',decision='exclude',reason=WHY))
         write(r/'project.json',dict(fake.cfg,sources=sources))
         write(p/'SOURCE-DISPOSITION.json',dict(schema=1,files=rows))
         write(p/'DRAFT-AUDIT.md',(WHY*3).encode())
         write(p/'ADEQUACY-2.3.json',dict(schema=1,units={UID:fake.adequacy}))
         write(p/'RESEARCH-PLAN.json',dict(schema=1,units={UID:dict(fake.spec,source_ids=['REF','KB-001'])}))
+        from docnova import workgroup as wg
+        write(r/wg.MAP,dict(schema=1,source_id='DR',text_sha256=read(r/wg.SOURCE)['text_sha256'],
+                            spans={'T1':dict(start=1,end=1,units=[UID])},gaps={}))
         gate.advance(r,'bind')
 
     def candidate(self):
@@ -140,6 +150,10 @@ class Production(unittest.TestCase):
         report['author']='writer'
         kb=next(s for s in job.sources if s.meta.id=='KB-001')
         report['source_use'].append(dict(report['source_use'][0],source_id='KB-001',text_sha256=kb.text_sha256))
+        for use in report['source_use']:
+            use.update(role='verify' if use['source_id']=='REF' else 'support',span='T1',contribution=WHY)
+        report['workgroup']=dict(mode='primary',balance_reason=WHY,items={'T1':dict(
+            action='keep',source_line=1,source_quote=QUOTE,draft_line=2,draft_quote=QUOTE,reason=WHY)})
         write(r/'unit.json',report)
         cli('review','--unit',UID,'--draft',str(r/'unit.md'),'--reviewer','reviewer','--report',str(r/'unit.json'))
         folder=self.p/'assembly'
@@ -303,6 +317,7 @@ class Production(unittest.TestCase):
         write(self.run/'qa/review.json',review)
         receipt=finish.package(self.run)
         self.assertFalse(receipt['publication_authorized'])
+        self.assertEqual(receipt['editorial_basis']['source_sha256'],digest(self.run/'inputs/draft/draft.docx'))
         self.assertEqual(receipt['layout'],finish.layout_status(info['fonts']))
         self.assertEqual((self.run/'handoff'/receipt['artifact']).read_bytes(),self.proof.read_bytes())
         with self.proof.open('ab') as stream: stream.write(b'!')

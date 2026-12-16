@@ -13,6 +13,8 @@ P/RECONCILIATION.json باید reviewer مستقل، findings خالی، candida
 - objects به ازای تک‌تک اشیای P/objects.json شامل sha256، reason، action و target است. برای retain یا merge یا redraw به tbl:ID یا fig:ID و برای integrate به عبارت عین متن ارجاع دهید. حذف غیرضروری با exclude نیازمند nonmaterial و verified درست است.
 - units برای هر واحد شامل draft_sha256 آخرین تلاش، decision، technical_checked، privacy_checked، generalization_checked و applications است. برای هر شناسهٔ صنعتی عبارت واقعی و قابل تشخیص از متن واحد حاوی draft_quote بازبین را درج کنید. از عبارت ساده بدون نشانه‌گذاری استفاده کنید.
 
+در صورت وجود پیش‌نویس، بازبین [موارد حذف‌شده](workgroup.md) را پیش از assemble تطبیق می‌دهد. در render متن شاهد هر بخش باید در همان واحد Word باقی مانده باشد.
+
 ## render RUN
 
 برای ساخت فهرست‌ها به LibreOffice و امکان خروجی PDF با مقصدهای نام‌دار نیاز است. برای مطالب، جدول‌ها، شکل‌ها و پیوست‌های موجود، موتور فیلد قابل‌به‌روزرسانی TOC می‌سازد. نتیجهٔ نمایشی فهرست همراه با شماره‌صفحهٔ واقعی درون فیلد ذخیره می‌شود. متن دستی و فیلدهای شمارهٔ صفحه به‌تنهایی پذیرفته نمی‌شوند. پیش از فرمان، سه فایل با schema برابر 1 در P تهیه کنید. تصاویر را در output با مسیر نسبی قرار دهید. برای قواعد دقیق داده‌ها به global_check در docforge/quality23.py مراجعه کنید.

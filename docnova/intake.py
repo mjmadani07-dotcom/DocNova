@@ -301,10 +301,15 @@ def import_word(run,repo,cfg,units,draft):
     if draft:
         require(Path(draft).name==draft and draft.lower().endswith('.docx'),'Draft path must be a filename')
         path=inside(repo,f'booklets/{code}/inputs/{draft}')
+        if cfg['mode']=='revision':
+            require(digest(path)!=digest(run/'work/revision-baselines/input.docx'),
+                    'The generated revision cannot substitute for the workgroup draft')
         word=Word(path)
         name='inputs/draft/'+draft
         write(run/name,path.read_bytes())
         files.append(name)
+        from .workgroup import capture
+        files.extend(capture(run,name))
         inventory.update({'draft:'+k:v for k,v in word.objects.items()})
     files.append('work/planning/objects.json')
     write(run/files[-1],inventory)
@@ -329,8 +334,14 @@ def bind(run,units):
         used=set(ctx['units'][uid]['ids'])
         require({k for k in planned if k.startswith('KB-')}==used,'KB mapping mismatch '+uid)
         refs={r['id'] for r in web['units'][uid]}
-        require(refs<=planned,'Missing web binding '+uid)
-        for key in used | refs:
+        not_used=rp[uid].get('not_used',{})
+        require(isinstance(not_used,dict) and set(not_used)==refs-planned and refs & planned
+                and all(substantial(reason) for reason in not_used.values()),
+                'Missing web binding or reason for unneeded research '+uid)
+        require(planned<=set(src),'Unregistered research source '+uid)
+        require(all(src[k]['meta']['kind']!='draft' for k in planned),
+                'Workgroup draft is bound separately from research '+uid)
+        for key in used | (refs & planned):
             row=src[key]
             require(row['path']==f'inputs/references/{key}.md' and
                     (row['meta']['kind']=='case_data' if key in used else
@@ -342,5 +353,8 @@ def bind(run,units):
     q23.adequacy_plan(run/'project.json',list(units.items()),spec)
     paths=['project.json',*['work/planning/'+n for n in ('RESEARCH-PLAN.json','SOURCE-DISPOSITION.json',
            'DRAFT-AUDIT.md','ADEQUACY-2.3.json')]]
+    from . import workgroup
+    if workgroup.binding(run,project,units):
+        paths.append(workgroup.MAP)
     paths.extend(s['path'] for s in src.values())
     return paths

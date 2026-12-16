@@ -20,11 +20,13 @@
 
 ## import RUN --draft "draft.docx"
 
-از نام واقعی پیش‌نویس استفاده کنید. فقط در صورت نبود آن گزینه را حذف کنید. پیش‌نویس و نسخهٔ مبنا را جداگانه مقایسه کنید. نسخهٔ ثبت‌شده، متن هر واحد و فهرست اشیای منبع را موتور استخراج می‌کند. در P/DRAFT-AUDIT.md موارد حفظ، اصلاح، تکمیل و حذف و علت هر تصمیم را مشخص کنید. برنامهٔ تألیف باید از صفرنویسی بی‌دلیل و انتقال خطاهای نسخهٔ مبنا جلوگیری کند.
+پیش‌نویس کارگروه مبنای متن آموزشی است. نام فایل اصلی کارگروه را به import بدهید. فقط در صورت نبود پیش‌نویس گزینه را حذف کنید. نسخهٔ Word تولیدشده را برای مقایسه بخوانید. فرم‌ها دامنه و ارزشیابی را تعیین می‌کنند. ترتیب مطالعهٔ مستقل برای کنترل صحت است و به پژوهش اولویت تألیفی نمی‌دهد.
+
+عامل پس از import و قبل از bind، [تطبیق پیش‌نویس](workgroup.md) را انجام می‌دهد. در P/DRAFT-AUDIT.md فقط نتیجهٔ مقایسه، محدودیت استخراج و تصمیم‌های مهم را بیاورید. در نبود پیش‌نویس، همین‌جا علت را ثبت کنید و از ساخت سابقهٔ فرضی بپرهیزید.
 
 ## bind RUN
 
 - project.json در ریشهٔ اجرا شامل pack برابر competency-training، plan برابر plan.json، allocation برابر allocation.json، scopes، as_of، max_attempts و sources است. هر منبع path نسبی و meta شامل id، title، issuer، scope، kind و access دارد. برای ورودی مجاز external_allowed را با مبنای واقعی ثبت کنید. فرم‌ها technical_reference، پیش‌نویس draft و یادداشت‌های عمومی‌شدهٔ صنعتی case_data هستند. برای الزام حقوقی مشخصات اعتبار و دامنه لازم است.
 - P/SOURCE-DISPOSITION.json شامل schema برابر 1 و files برای همهٔ ورودی‌ها با origin برابر project، path، decision از use یا exclude یا restricted، reason و در صورت استفاده source_id، codex_processing_authorized و authorization_basis است.
-- P/RESEARCH-PLAN.json با schema برابر 1 و units شامل source_ids دقیق هر واحد، queries با یک تا شش عبارت، topics با حداقل سه موضوع متمایز، theory_word_target بین ۴۰۰ و ۵۰۰۰، visual و formula با required و reason است. منابع وب و شناسه‌های صنعتی تخصیص‌یافته باید دقیقاً قابل ردیابی باشند.
+- P/RESEARCH-PLAN.json با schema برابر 1 و units شامل source_ids دقیق هر واحد، queries با یک تا شش عبارت، topics با حداقل سه موضوع متمایز، theory_word_target بین ۴۰۰ و ۵۰۰۰، visual و formula با required و reason است. در source_ids فقط منابع پشتیبان را بگذارید. نگاشت پیش‌نویس جداست. حداقل یک شاهد مستقل وب در هر واحد لازم است. برای هر منبع بررسی‌شده در pd0 که نیازی به استفاده از آن نیست در not_used همان واحد دلیل ثبت کنید. شناسه‌های صنعتی تخصیص‌یافته باید قابل ردیابی باشند.
 - P/ADEQUACY-2.3.json با schema برابر 1 و units شامل source_diversity_reason، integration_plan، visual_ids و scope است. برای foundations، methods، equipment_tools، limitations و industrial_application مقدار applicable و reason بدهید. برای تصمیم مستدلِ بدون تصویر هم شناسه منظور کنید.
